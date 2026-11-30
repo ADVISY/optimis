@@ -57,13 +57,13 @@ interface ComplementaryFormData {
 
 const TOTAL_STEPS = 9;
 
-const NEEDS_OPTIONS: { key: keyof ComplementaryFormData["needs"]; label: string; icon: any }[] = [
-  { key: "hospitalization", label: "Hospitalisation (privé / semi-privé)", icon: Bed },
-  { key: "dental", label: "Soins dentaires", icon: Stethoscope },
-  { key: "fitness", label: "Fitness & prévention", icon: Dumbbell },
-  { key: "alternativeMedicine", label: "Médecine alternative", icon: Sparkles },
-  { key: "glasses", label: "Lunettes & lentilles", icon: Eye },
-  { key: "worldwide", label: "Couverture mondiale", icon: Globe2 },
+const NEEDS_OPTIONS: { key: keyof ComplementaryFormData["needs"]; label: string; labelKey: string; icon: any }[] = [
+  { key: "hospitalization", label: "Hospitalisation (privé / semi-privé)", labelKey: "forms.complementary.needs.hospitalization", icon: Bed },
+  { key: "dental", label: "Soins dentaires", labelKey: "forms.complementary.needs.dental", icon: Stethoscope },
+  { key: "fitness", label: "Fitness & prévention", labelKey: "forms.complementary.needs.fitness", icon: Dumbbell },
+  { key: "alternativeMedicine", label: "Médecine alternative", labelKey: "forms.complementary.needs.alternativeMedicine", icon: Sparkles },
+  { key: "glasses", label: "Lunettes & lentilles", labelKey: "forms.complementary.needs.glasses", icon: Eye },
+  { key: "worldwide", label: "Couverture mondiale", labelKey: "forms.complementary.needs.worldwide", icon: Globe2 },
 ];
 
 const ComplementaryInsuranceForm = () => {
@@ -265,8 +265,8 @@ const ComplementaryInsuranceForm = () => {
   return (
     <>
       <FormContainer
-        title="Comparez et optimisez vos assurances complémentaires"
-        description="Quelques questions pour trouver la meilleure couverture LCA adaptée à vos besoins."
+        title={t("forms.complementary.title", { defaultValue: "Comparez et optimisez vos assurances complémentaires" })}
+        description={t("forms.complementary.description", { defaultValue: "Quelques questions pour trouver la meilleure couverture LCA adaptée à vos besoins." })}
         currentStep={currentStep}
         totalSteps={TOTAL_STEPS}
         clientName={formData.firstName}
@@ -302,7 +302,7 @@ const ComplementaryInsuranceForm = () => {
         {/* Step 1: Besoins (multi-choix) */}
         <FormStep isActive={currentStep === 1}>
           <div className="space-y-4">
-            <FormFieldWrapper label="Qu'est-ce qui est important pour vous ? (choix multiples)" required>
+            <FormFieldWrapper label={t("forms.complementary.needsQuestion", { defaultValue: "Qu'est-ce qui est important pour vous ? (choix multiples)" })} required>
               <div className="grid grid-cols-2 gap-2 sm:gap-3">
                 {NEEDS_OPTIONS.map((opt) => {
                   const Icon = opt.icon;
@@ -322,7 +322,7 @@ const ComplementaryInsuranceForm = () => {
                         onCheckedChange={() => toggleNeed(opt.key)}
                       />
                       <Icon className="h-4 w-4 sm:h-5 sm:w-5 text-primary flex-shrink-0" />
-                      <span className="text-xs sm:text-base flex-1 leading-snug">{opt.label}</span>
+                      <span className="text-xs sm:text-base flex-1 leading-snug">{t(opt.labelKey, { defaultValue: opt.label })}</span>
                     </label>
                   );
                 })}
@@ -334,7 +334,7 @@ const ComplementaryInsuranceForm = () => {
         {/* Step 2: Assurance actuelle (oui / non) */}
         <FormStep isActive={currentStep === 2}>
           <div className="space-y-4">
-            <FormFieldWrapper label="Avez-vous déjà une assurance complémentaire ?" required>
+            <FormFieldWrapper label={t("forms.complementary.hasInsuranceQuestion", { defaultValue: "Avez-vous déjà une assurance complémentaire ?" })} required>
               <RadioGroup
                 value={
                   formData.hasCurrentInsurance === null
@@ -356,11 +356,11 @@ const ComplementaryInsuranceForm = () => {
               >
                 <label className="flex items-center justify-center space-x-2 p-3 sm:p-4 border rounded-lg hover:bg-muted/50 cursor-pointer min-h-[52px]">
                   <RadioGroupItem value="yes" id="ci-yes" />
-                  <span className="text-base sm:text-lg">Oui</span>
+                  <span className="text-base sm:text-lg">{t("forms.complementary.yes", { defaultValue: "Oui" })}</span>
                 </label>
                 <label className="flex items-center justify-center space-x-2 p-3 sm:p-4 border rounded-lg hover:bg-muted/50 cursor-pointer min-h-[52px]">
                   <RadioGroupItem value="no" id="ci-no" />
-                  <span className="text-base sm:text-lg">Non</span>
+                  <span className="text-base sm:text-lg">{t("forms.complementary.no", { defaultValue: "Non" })}</span>
                 </label>
               </RadioGroup>
             </FormFieldWrapper>
@@ -370,13 +370,13 @@ const ComplementaryInsuranceForm = () => {
         {/* Step 3: Assureur actuel (conditionnel — sauté si aucune assurance) */}
         <FormStep isActive={currentStep === 3}>
           <div className="space-y-4">
-            <FormFieldWrapper label="Quel est votre assureur actuel ?" required>
+            <FormFieldWrapper label={t("forms.complementary.insurerQuestion", { defaultValue: "Quel est votre assureur actuel ?" })} required>
               <InsurerLogoGrid
                 value={formData.currentInsurer}
                 onValueChange={(value) => updateFormData({ currentInsurer: value })}
               />
             </FormFieldWrapper>
-            <FormFieldWrapper label="Depuis quelle année ?" htmlFor="currentSince">
+            <FormFieldWrapper label={t("forms.complementary.sinceYear", { defaultValue: "Depuis quelle année ?" })} htmlFor="currentSince">
               <Input
                 id="currentSince"
                 type="number"
@@ -388,7 +388,7 @@ const ComplementaryInsuranceForm = () => {
                   updateFormData({ currentSince: e.target.value });
                   if (e.target.value.replace(/\D/g, "").length === 4) notify();
                 }}
-                placeholder="Ex. 2018"
+                placeholder={t("forms.complementary.sinceYearPlaceholder", { defaultValue: "Ex. 2018" })}
                 className="h-11 sm:h-14 text-base sm:text-lg"
               />
             </FormFieldWrapper>
@@ -398,7 +398,7 @@ const ComplementaryInsuranceForm = () => {
         {/* Step 4: État de santé */}
         <FormStep isActive={currentStep === 4}>
           <div className="space-y-4">
-            <FormFieldWrapper label="Êtes-vous en pleine forme ?" required>
+            <FormFieldWrapper label={t("forms.complementary.healthQuestion", { defaultValue: "Êtes-vous en pleine forme ?" })} required>
               <RadioGroup
                 value={formData.healthStatus}
                 onValueChange={(value) => {
@@ -408,17 +408,17 @@ const ComplementaryInsuranceForm = () => {
                 className="grid gap-2.5 sm:gap-3"
               >
                 {[
-                  { value: "excellent", label: "Oui, excellente forme" },
-                  { value: "good", label: "Plutôt en forme" },
-                  { value: "average", label: "Moyenne" },
-                  { value: "issues", label: "Quelques soucis de santé" },
+                  { value: "excellent", label: "Oui, excellente forme", labelKey: "forms.complementary.health.excellent" },
+                  { value: "good", label: "Plutôt en forme", labelKey: "forms.complementary.health.good" },
+                  { value: "average", label: "Moyenne", labelKey: "forms.complementary.health.average" },
+                  { value: "issues", label: "Quelques soucis de santé", labelKey: "forms.complementary.health.issues" },
                 ].map((opt) => (
                   <label
                     key={opt.value}
                     className="flex items-center space-x-2 p-3 sm:p-4 border rounded-lg hover:bg-muted/50 cursor-pointer min-h-[52px]"
                   >
                     <RadioGroupItem value={opt.value} id={`hs-${opt.value}`} />
-                    <span className="text-base sm:text-lg flex-1">{opt.label}</span>
+                    <span className="text-base sm:text-lg flex-1">{t(opt.labelKey, { defaultValue: opt.label })}</span>
                   </label>
                 ))}
               </RadioGroup>
@@ -429,9 +429,9 @@ const ComplementaryInsuranceForm = () => {
         {/* Step 5: Situation familiale */}
         <FormStep isActive={currentStep === 5}>
           <div className="space-y-4">
-            <FormFieldWrapper label="Situation familiale" required>
+            <FormFieldWrapper label={t("forms.complementary.familyQuestion", { defaultValue: "Situation familiale" })} required>
               <IllustratedChoice
-                ariaLabel="Situation familiale"
+                ariaLabel={t("forms.complementary.familyQuestion", { defaultValue: "Situation familiale" })}
                 value={formData.familySituation}
                 onValueChange={(value) => {
                   updateFormData({ familySituation: value });
@@ -441,22 +441,22 @@ const ComplementaryInsuranceForm = () => {
                 options={[
                   {
                     value: "single",
-                    label: "Seul(e)",
+                    label: t("forms.complementary.family.single", { defaultValue: "Seul(e)" }),
                     illustration: <HouseholdIllustration type="single" />,
                   },
                   {
                     value: "couple",
-                    label: "Couple",
+                    label: t("forms.complementary.family.couple", { defaultValue: "Couple" }),
                     illustration: <HouseholdIllustration type="couple" />,
                   },
                   {
                     value: "coupleWithChildren",
-                    label: "Couple avec enfants",
+                    label: t("forms.complementary.family.coupleWithChildren", { defaultValue: "Couple avec enfants" }),
                     illustration: <HouseholdIllustration type="coupleWithChildren" />,
                   },
                   {
                     value: "singleWithChildren",
-                    label: "Seul(e) avec enfants",
+                    label: t("forms.complementary.family.singleWithChildren", { defaultValue: "Seul(e) avec enfants" }),
                     illustration: <HouseholdIllustration type="singleWithChildren" />,
                   },
                 ]}
@@ -468,7 +468,7 @@ const ComplementaryInsuranceForm = () => {
         {/* Step 6: Date de naissance */}
         <FormStep isActive={currentStep === 6}>
           <div className="space-y-4">
-            <FormFieldWrapper label="Date de naissance" htmlFor="birthDate" required>
+            <FormFieldWrapper label={t("forms.complementary.birthDate", { defaultValue: "Date de naissance" })} htmlFor="birthDate" required>
               <DateInput
                 value={formData.birthDate}
                 onChange={(date) => {

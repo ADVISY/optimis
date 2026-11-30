@@ -1481,9 +1481,47 @@
       "birthStep": "Your date of birth, for the most accurate quote.",
       "locationStep": "Where do you live? Offers vary from one canton to another."
     },
+    "complementary": {
+      "title": "Compare and optimise your supplementary insurance",
+      "description": "A few questions to find the best supplementary (LCA) cover for your needs.",
+      "needsQuestion": "What matters most to you? (multiple choice)",
+      "needs": {
+        "hospitalization": "Hospital (private / semi-private)",
+        "dental": "Dental care",
+        "fitness": "Fitness & prevention",
+        "alternativeMedicine": "Alternative medicine",
+        "glasses": "Glasses & contact lenses",
+        "worldwide": "Worldwide cover"
+      },
+      "hasInsuranceQuestion": "Do you already have supplementary insurance?",
+      "yes": "Yes",
+      "no": "No",
+      "insurerQuestion": "Who is your current insurer?",
+      "sinceYear": "Since which year?",
+      "sinceYearPlaceholder": "e.g. 2018",
+      "healthQuestion": "Are you in good health?",
+      "health": {
+        "excellent": "Yes, excellent health",
+        "good": "Fairly good",
+        "average": "Average",
+        "issues": "A few health concerns"
+      },
+      "familyQuestion": "Family situation",
+      "family": {
+        "single": "Single",
+        "couple": "Couple",
+        "coupleWithChildren": "Couple with children",
+        "singleWithChildren": "Single parent"
+      },
+      "birthDate": "Date of birth"
+    },
     "prenatal": {
       "title": "Prenatal insurance",
       "description": "Protect your unborn baby before birth, with no medical questions",
+      "resultsIntro": "Here are the LAMal premiums for your baby (ages 0–18, accident cover included), based on your canton and the chosen model.",
+      "models": {
+        "careNetwork": "Care network"
+      },
       "guide": {
         "dueDateStep": "Congratulations! What is the expected due date?",
         "locationStep": "Where do you live? Canton and postal code, to calculate your baby's premiums accurately.",
@@ -1695,6 +1733,14 @@
       "heroBullet1": "In 2 minutes",
       "heroBullet2": "Over CHF 2,900 in savings",
       "heroBullet3": "Health Insurance and Supplementary Cover"
+    },
+    "complementary": {
+      "heroTitle": "SUPPLEMENTARY INSURANCE: COMPARE AND SAVE UP TO 40%",
+      "heroTitleMobile": "SUPPLEMENTARY 2026"
+    },
+    "prenatal": {
+      "heroTitle": "PRENATAL INSURANCE: PROTECT YOUR BABY BEFORE BIRTH",
+      "heroTitleMobile": "PRENATAL INSURANCE"
     },
     "car": {
       "badge": "Car Insurance Comparator",
