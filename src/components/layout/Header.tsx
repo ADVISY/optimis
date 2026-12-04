@@ -15,7 +15,8 @@ import {
   Briefcase,
   Landmark,
   KeyRound,
-  Lock
+  Lock,
+  Receipt
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -181,13 +182,22 @@ const servicesCategories = [
       { labelKey: "megaMenu.requestSubsidy", href: "/subside-assurance-maladie" },
     ]
   },
-  { 
+  {
     id: "resiliation",
-    labelKey: "nav.termination", 
+    labelKey: "nav.termination",
     icon: FileX,
     href: "/resiliation",
     subLinks: [
       { labelKey: "megaMenu.terminateInsurance", href: "/resiliation" },
+    ]
+  },
+  {
+    id: "declaration-impot",
+    labelKey: "Déclaration d'impôt",
+    icon: Receipt,
+    href: "/declaration-impot",
+    subLinks: [
+      { labelKey: "Préparer ma déclaration", href: "/declaration-impot" },
     ]
   },
 ];
