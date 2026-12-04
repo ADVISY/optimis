@@ -47,6 +47,7 @@ import ComparateurMenage from "./pages/comparateurs/ComparateurMenage";
 import ComparateurProtectionJuridique from "./pages/comparateurs/ComparateurProtectionJuridique";
 import ComparateurSubside from "./pages/comparateurs/ComparateurSubside";
 import ComparateurResiliation from "./pages/comparateurs/ComparateurResiliation";
+import ComparateurDeclarationImpot from "./pages/comparateurs/ComparateurDeclarationImpot";
 import ComparateurPilier3 from "./pages/comparateurs/ComparateurPilier3";
 import ComparateurHypotheque from "./pages/comparateurs/ComparateurHypotheque";
 import PlanPremierAchat from "./pages/PlanPremierAchat";
@@ -170,6 +171,7 @@ const LanguageRoutes = () => {
         {createLocalizedRoutes("subsidyLanding", <ComparateurSubside />)}
         {createLocalizedRoutes("prenatalLanding", <ComparateurPrenatal />)}
         {createLocalizedRoutes("terminationLanding", <ComparateurResiliation />)}
+        {createLocalizedRoutes("taxDeclaration", <ComparateurDeclarationImpot />)}
         {createLocalizedRoutes("pillar3Landing", <ComparateurPilier3 />)}
         {createLocalizedRoutes("mortgageLanding", <ComparateurHypotheque />)}
         {createLocalizedRoutes("becomeOwnerLanding", <PlanPremierAchat />)}

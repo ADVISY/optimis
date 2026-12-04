@@ -1,4 +1,5 @@
-import { Smartphone, CreditCard, FileX, Car, Heart, Scale, Home } from "lucide-react";
+import { Smartphone, CreditCard, FileX, Car, Heart, Scale, Home, Receipt } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
@@ -17,7 +18,18 @@ const Services = () => {
     { labelKey: "nav.homeInsurance", href: "/assurance-menage", icon: Home },
   ];
 
-  const services = [
+  interface ServiceCard {
+    icon: LucideIcon;
+    titleKey: string;
+    titleDefault?: string;
+    descKey: string;
+    descDefault?: string;
+    href: string;
+    content: string;
+    contentDefault?: string;
+  }
+
+  const services: ServiceCard[] = [
     {
       icon: Smartphone,
       titleKey: "services.mobilePackage",
@@ -38,6 +50,17 @@ const Services = () => {
       descKey: "services.terminationDesc",
       href: "/resiliation",
       content: "services.terminationContent",
+    },
+    {
+      icon: Receipt,
+      titleKey: "services.taxDeclaration",
+      titleDefault: "Déclaration d'impôt",
+      descKey: "services.taxDeclarationDesc",
+      descDefault: "Faites remplir et optimiser votre déclaration d'impôt par un conseiller.",
+      href: "/declaration-impot",
+      content: "services.taxDeclarationContent",
+      contentDefault:
+        "Propriété, 3e pilier, rachat LPP, intérêts de crédits : on identifie toutes vos déductions possibles.",
     },
   ];
 
@@ -90,7 +113,7 @@ const Services = () => {
           <h2 className="text-3xl font-bold text-center text-foreground mb-12">
             {t('services.howCanWeHelp')}
           </h2>
-          <div className="grid gap-8 md:grid-cols-3">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {services.map((service) => (
               <Card key={service.titleKey} className="h-full transition-all duration-300 hover:-translate-y-2 hover:shadow-lg hover:border-primary">
                 <CardContent className="flex flex-col p-8">
@@ -98,13 +121,13 @@ const Services = () => {
                     <service.icon className="h-8 w-8 text-primary" />
                   </div>
                   <h3 className="mb-3 text-xl font-semibold text-foreground">
-                    {t(service.titleKey)}
+                    {t(service.titleKey, service.titleDefault)}
                   </h3>
                   <p className="text-muted-foreground mb-4 flex-grow">
-                    {t(service.descKey)}
+                    {t(service.descKey, service.descDefault)}
                   </p>
                   <p className="text-sm text-muted-foreground mb-6">
-                    {t(service.content)}
+                    {t(service.content, service.contentDefault)}
                   </p>
                   <Button asChild className="w-full">
                     <LocalizedLink to={service.href}>
@@ -206,12 +229,48 @@ const Services = () => {
                 </Button>
               </div>
               <div className="flex justify-center">
-                <img 
+                <img
                   src={resolveLegacyImageUrl("contract-cancel.png")}
                   alt="Résiliation"
                   className="max-w-xs"
                   loading="lazy"
                 />
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-16">
+            <div className="grid gap-8 md:grid-cols-2 items-center">
+              <div className="order-2 md:order-1 flex justify-center">
+                <img
+                  src={llamaMascot}
+                  alt="Déclaration d'impôt"
+                  className="max-w-xs"
+                  loading="lazy"
+                />
+              </div>
+              <div className="order-1 md:order-2">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="rounded-full bg-primary/10 p-3">
+                    <Receipt className="h-6 w-6 text-primary" />
+                  </div>
+                  <h3 className="text-2xl font-bold text-foreground">
+                    {t('services.taxDeclaration', "Déclaration d'impôt")}
+                  </h3>
+                </div>
+                <p className="text-muted-foreground mb-4">
+                  {t('services.taxDeclarationDetailedDesc', "Un conseiller fiscal partenaire prépare, remplit et optimise votre déclaration d'impôt. Vous nous transmettez votre situation en quelques clics, on s'occupe du reste.")}
+                </p>
+                <ul className="space-y-2 text-muted-foreground mb-6">
+                  <li>• {t('services.taxDeclarationFeature1', "Toutes vos déductions identifiées (3e pilier, rachat LPP, travaux, intérêts de crédits)")}</li>
+                  <li>• {t('services.taxDeclarationFeature2', "Adapté à votre canton et à votre situation familiale")}</li>
+                  <li>• {t('services.taxDeclarationFeature3', "Sans engagement : un conseiller agréé vous rappelle")}</li>
+                </ul>
+                <Button asChild>
+                  <LocalizedLink to="/declaration-impot">
+                    {t('services.startTaxDeclaration', "Démarrer ma déclaration")}
+                  </LocalizedLink>
+                </Button>
               </div>
             </div>
           </div>

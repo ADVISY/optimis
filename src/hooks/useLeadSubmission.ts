@@ -534,6 +534,18 @@ export function useLeadSubmission({ webhookUrl, formType, linkToLeadId, leadIdPr
         incomeRange: "Revenu annuel",
         specialSituation: "Situation particulière",
       },
+      "declaration-impot": {
+        maritalStatus: "Situation maritale",
+        birthYear: "Année de naissance",
+        hasChildren: "Enfants à charge",
+        childrenCount: "Nombre d'enfants",
+        professionalSituation: "Situation professionnelle",
+        isOwner: "Propriétaire",
+        hasRenovation: "Travaux / rénovation",
+        hasLppBuyback: "Rachat LPP",
+        hasThirdPillar: "3e pilier",
+        incomeOver120k: "Revenu > 120'000 CHF",
+      },
       "prenatal-insurance": {
         dueDate: "Date prévue d'accouchement",
         canton: "Canton",

@@ -32,6 +32,7 @@ export const localizedRoutes: LocalizedRoutes = {
   prenatalInsurance: { fr: "assurance-prenatale", de: "praenatale-versicherung", it: "assicurazione-prenatale" },
   complementaryInsurance: { fr: "assurance-complementaire", de: "zusatzversicherung", it: "assicurazione-complementare" },
   termination: { fr: "resiliation", de: "kuendigung", it: "disdetta" },
+  taxDeclaration: { fr: "declaration-impot", de: "steuererklaerung", it: "dichiarazione-imposte" },
   blog: { fr: "blog", de: "blog", it: "blog" },
   
   // Institutional pages

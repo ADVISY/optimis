@@ -32,6 +32,7 @@ const FORM_WEBHOOKS: Record<string, string> = {
   "premier-achat": "https://hooks.zapier.com/hooks/catch/21326682/46bkyby/",
   // RDV physique à domicile (page merci) → Zap dédié : Google Agenda + Sheet
   "rdv-domicile": "https://hooks.zapier.com/hooks/catch/21326682/4twqspq/",
+  "declaration-impot": "https://hooks.zapier.com/hooks/catch/21326682/4r5ta98/",
 };
 
 // Overrides de webhook par langue (clé : `${formType}:${lang}`) — repris de la prod
@@ -59,6 +60,7 @@ const FORM_TO_PRODUIT: Record<string, string> = {
   "prenatal-insurance": "assurance_maladie",
   "complementary-insurance": "assurance_maladie",
   "rdv-domicile": "autre",
+  "declaration-impot": "autre",
 };
 
 // ----------------------------------------------------------------------------
@@ -202,6 +204,7 @@ const PRODUIT_LABELS_BY_LANG: Record<ConfirmLang, Record<string, string>> = {
     "professional-insurance": "assurance professionnelle", "estimation-immobiliere": "estimation immobilière",
     "termination": "résiliation", "prenatal-insurance": "assurance prénatale", "complementary-insurance": "assurance complémentaire",
     "partner": "partenariat Optimis", "rdv-domicile": "rendez-vous à domicile",
+    "declaration-impot": "déclaration d'impôt",
   },
   pt: {
     "health-insurance": "seguro de saúde", "subsidy": "subsídio do seguro de saúde", "pillar-3a": "3.º pilar",
