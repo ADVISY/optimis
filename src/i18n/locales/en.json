@@ -1661,6 +1661,14 @@
     "lpp": {
       "title": "Check your LPP assets in 1 minute",
       "description": "Free • No commitment • 100% confidential",
+      "workedQuestion": "Have you already worked in Switzerland?",
+      "worked": {
+        "yes": "Yes",
+        "no": "No"
+      },
+      "ineligibleTitle": "Sorry, you're not eligible",
+      "ineligibleText": "This LPP analysis service is only for people who have already worked in Switzerland and contributed to the 2nd pillar. As this isn't your case, we unfortunately can't help you at the moment.",
+      "ineligibleBack": "Change my answer",
       "objectiveQuestion": "What would you like to do?",
       "situationQuestion": "What is your current situation?",
       "yearsQuestion": "How many years have you worked in Switzerland?",

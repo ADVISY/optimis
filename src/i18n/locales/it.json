@@ -1578,6 +1578,14 @@
     "lpp": {
       "title": "Verifica il tuo avere LPP in 1 minuto",
       "description": "Gratuito • Senza impegno • 100% confidenziale",
+      "workedQuestion": "Hai già lavorato in Svizzera?",
+      "worked": {
+        "yes": "Sì",
+        "no": "No"
+      },
+      "ineligibleTitle": "Spiacenti, non sei idoneo",
+      "ineligibleText": "Questo servizio di analisi LPP è riservato alle persone che hanno già lavorato in Svizzera e versato contributi al 2° pilastro. Poiché non è il tuo caso, al momento purtroppo non possiamo aiutarti.",
+      "ineligibleBack": "Modifica la mia risposta",
       "objectiveQuestion": "Cosa desideri fare?",
       "situationQuestion": "Qual è la tua situazione attuale?",
       "yearsQuestion": "Quanti anni hai lavorato in Svizzera?",

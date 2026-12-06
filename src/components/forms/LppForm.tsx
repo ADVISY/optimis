@@ -13,13 +13,15 @@ import { useAutoAdvance } from "@/hooks/useAutoAdvance";
 import { useOtpFormFlow } from "@/hooks/useOtpFormFlow";
 import SmsVerificationModal from "@/components/forms/SmsVerificationModal";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import { PhoneInputCH } from "@/components/forms/PhoneInputCH";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
-import { Lock, User, Phone } from "lucide-react";
+import { Lock, User, Phone, Info, ArrowLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface LppFormData {
+  workedInSwitzerland: string;
   objective: string;
   situation: string;
   yearsWorked: string;
@@ -30,7 +32,7 @@ interface LppFormData {
   phone: string;
 }
 
-const TOTAL_STEPS = 6;
+const TOTAL_STEPS = 7;
 
 const LppForm = () => {
   const { t } = useTranslation();
@@ -39,6 +41,7 @@ const LppForm = () => {
   const { attemptedNext, markAttempted, resetAttempted, formatSwissPhone, isValidEmail, isValidPhone, getContactErrors, getIdentityErrors, showValidationToast } = useFormValidation();
 
   const initialData: LppFormData = {
+    workedInSwitzerland: "",
     objective: "",
     situation: "",
     yearsWorked: "",
@@ -96,19 +99,20 @@ const LppForm = () => {
 
   const validateStep = (step: number): boolean => {
     switch (step) {
-      case 1: return formData.objective !== "";
-      case 2: return formData.situation !== "";
-      case 3: return formData.yearsWorked !== "";
-      case 4: return isValidDate(formData.birthDate);
-      case 5: return formData.firstName.trim() !== "" && formData.lastName.trim() !== "";
-      case 6: return isValidEmail(formData.email) && isValidPhone(formData.phone);
+      case 1: return formData.workedInSwitzerland === "yes";
+      case 2: return formData.objective !== "";
+      case 3: return formData.situation !== "";
+      case 4: return formData.yearsWorked !== "";
+      case 5: return isValidDate(formData.birthDate);
+      case 6: return formData.firstName.trim() !== "" && formData.lastName.trim() !== "";
+      case 7: return isValidEmail(formData.email) && isValidPhone(formData.phone);
       default: return true;
     }
   };
 
   const getStepErrors = (step: number): Record<string, string> => {
-    if (step === 5) return getIdentityErrors(formData.firstName, formData.lastName);
-    if (step === 6) return getContactErrors(formData.email, formData.phone);
+    if (step === 6) return getIdentityErrors(formData.firstName, formData.lastName);
+    if (step === 7) return getContactErrors(formData.email, formData.phone);
     return {};
   };
 
@@ -131,6 +135,11 @@ const LppForm = () => {
   };
 
 
+  const workedOptions = [
+    { value: "yes", label: t("forms.lpp.worked.yes") },
+    { value: "no", label: t("forms.lpp.worked.no") },
+  ];
+
   const objectiveOptions = [
     { value: "find", label: t("forms.lpp.objectives.find") },
     { value: "consolidate", label: t("forms.lpp.objectives.consolidate") },
@@ -150,6 +159,32 @@ const LppForm = () => {
     { value: "30-plus", label: t("forms.lpp.years.plus30") },
   ];
 
+  // Sortie du formulaire : n'a jamais travaillé en Suisse → non éligible.
+  if (formData.workedInSwitzerland === "no") {
+    return (
+      <div className="relative mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col items-center justify-center py-8 text-center animate-fade-in md:py-12">
+        <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-full bg-amber-100 md:mb-6 md:h-20 md:w-20">
+          <Info className="h-7 w-7 text-amber-600 md:h-10 md:w-10" />
+        </div>
+        <h2 className="mb-3 font-heading text-xl font-black text-emerald-950 md:text-3xl">
+          {t("forms.lpp.ineligibleTitle")}
+        </h2>
+        <p className="mb-6 max-w-md text-sm leading-snug text-emerald-800/80 md:mb-8 md:text-lg">
+          {t("forms.lpp.ineligibleText")}
+        </p>
+        <Button
+          type="button"
+          variant="outline"
+          onClick={() => updateFormData({ workedInSwitzerland: "" })}
+          className="h-12 gap-2 border-2 border-emerald-300 bg-emerald-50 px-6 font-semibold text-emerald-800 transition-all hover:border-emerald-400 hover:bg-emerald-100 md:h-14"
+        >
+          <ArrowLeft className="h-4 w-4 md:h-5 md:w-5" />
+          {t("forms.lpp.ineligibleBack")}
+        </Button>
+      </div>
+    );
+  }
+
   return (
     <>
     <FormContainer
@@ -159,8 +194,36 @@ const LppForm = () => {
       totalSteps={TOTAL_STEPS}
       clientName={formData.firstName}
     >
-      {/* Step 1: Objective */}
+      {/* Step 1: Eligibility — a déjà travaillé en Suisse ? */}
       <FormStep isActive={currentStep === 1}>
+        <div className="space-y-2 md:space-y-3">
+          <p className="text-xs md:text-base font-medium text-foreground mb-2 md:mb-4">{t("forms.lpp.workedQuestion")}</p>
+          <RadioGroup
+            value={formData.workedInSwitzerland}
+            onValueChange={(value) => { updateFormData({ workedInSwitzerland: value }); if (value === "yes") notify(); }}
+            className="space-y-2 md:space-y-3"
+          >
+            {workedOptions.map((option) => (
+              <label
+                key={option.value}
+                htmlFor={`worked-${option.value}`}
+                className={cn(
+                  "flex items-center space-x-3 p-3 md:p-4 border-2 rounded-xl cursor-pointer transition-all",
+                  formData.workedInSwitzerland === option.value
+                    ? "border-primary bg-primary/5"
+                    : "border-border hover:border-primary/50"
+                )}
+              >
+                <RadioGroupItem value={option.value} id={`worked-${option.value}`} />
+                <Label htmlFor={`worked-${option.value}`} className="text-sm md:text-lg cursor-pointer flex-1">{option.label}</Label>
+              </label>
+            ))}
+          </RadioGroup>
+        </div>
+      </FormStep>
+
+      {/* Step 2: Objective */}
+      <FormStep isActive={currentStep === 2}>
         <div className="space-y-2 md:space-y-3">
           <p className="text-xs md:text-base font-medium text-foreground mb-2 md:mb-4">{t("forms.lpp.objectiveQuestion")}</p>
           <RadioGroup
@@ -187,8 +250,8 @@ const LppForm = () => {
         </div>
       </FormStep>
 
-      {/* Step 2: Situation */}
-      <FormStep isActive={currentStep === 2}>
+      {/* Step 3: Situation */}
+      <FormStep isActive={currentStep === 3}>
         <div className="space-y-2 md:space-y-3">
           <p className="text-xs md:text-base font-medium text-foreground mb-2 md:mb-4">{t("forms.lpp.situationQuestion")}</p>
           <RadioGroup
@@ -215,8 +278,8 @@ const LppForm = () => {
         </div>
       </FormStep>
 
-      {/* Step 3: Years worked */}
-      <FormStep isActive={currentStep === 3}>
+      {/* Step 4: Years worked */}
+      <FormStep isActive={currentStep === 4}>
         <div className="space-y-2 md:space-y-3">
           <p className="text-xs md:text-base font-medium text-foreground mb-2 md:mb-4">{t("forms.lpp.yearsQuestion")}</p>
           <RadioGroup
@@ -243,8 +306,8 @@ const LppForm = () => {
         </div>
       </FormStep>
 
-      {/* Step 4: Birth date */}
-      <FormStep isActive={currentStep === 4}>
+      {/* Step 5: Birth date */}
+      <FormStep isActive={currentStep === 5}>
         <div className="space-y-3 md:space-y-6">
           <p className="text-xs md:text-base font-medium text-foreground mb-2 md:mb-4">{t("forms.lpp.birthDateQuestion")}</p>
           <FormFieldWrapper label={t("forms.lpp.birthDate")} htmlFor="birthDate" required>
@@ -270,8 +333,8 @@ const LppForm = () => {
         </div>
       </FormStep>
 
-      {/* Step 5: Identity */}
-      <FormStep isActive={currentStep === 5}>
+      {/* Step 6: Identity */}
+      <FormStep isActive={currentStep === 6}>
         <div className="space-y-3 md:space-y-6">
           <div className="text-center mb-3 md:mb-6">
             <div className="inline-flex items-center justify-center w-10 h-10 md:w-16 md:h-16 rounded-full bg-primary/10 mb-2 md:mb-4">
@@ -301,8 +364,8 @@ const LppForm = () => {
         </div>
       </FormStep>
 
-      {/* Step 6: Contact */}
-      <FormStep isActive={currentStep === 6}>
+      {/* Step 7: Contact */}
+      <FormStep isActive={currentStep === 7}>
         <div className="space-y-3 md:space-y-6">
           <div className="text-center mb-3 md:mb-6">
             <div className="inline-flex items-center justify-center w-10 h-10 md:w-16 md:h-16 rounded-full bg-primary/10 mb-2 md:mb-4">
@@ -348,9 +411,9 @@ const LppForm = () => {
         isSubmitting={isSubmitting}
         isLastStep={isLastStep}
         canProceed={canProceed}
-        
+
       />
-      
+
     </FormContainer>
     <SmsVerificationModal {...otpModalProps} />
     </>

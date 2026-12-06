@@ -1628,6 +1628,14 @@
     "lpp": {
       "title": "Vérifie ton avoir LPP en 1 minute",
       "description": "Gratuit • Sans engagement • 100% confidentiel",
+      "workedQuestion": "As-tu déjà travaillé en Suisse ?",
+      "worked": {
+        "yes": "Oui",
+        "no": "Non"
+      },
+      "ineligibleTitle": "Désolé, tu n'es pas éligible",
+      "ineligibleText": "Ce service d'analyse LPP est réservé aux personnes ayant déjà travaillé en Suisse et cotisé au 2e pilier. Comme ce n'est pas ton cas, nous ne pouvons malheureusement pas t'aider pour le moment.",
+      "ineligibleBack": "Modifier ma réponse",
       "objectiveQuestion": "Que souhaites-tu faire ?",
       "situationQuestion": "Quelle est ta situation actuelle ?",
       "yearsQuestion": "Combien d'années as-tu travaillé en Suisse ?",

@@ -1618,6 +1618,14 @@
     "lpp": {
       "title": "LPP birikimini 1 dakikada kontrol et",
       "description": "Ücretsiz • Taahhütsüz • %100 gizli",
+      "workedQuestion": "Daha önce İsviçre'de çalıştın mı?",
+      "worked": {
+        "yes": "Evet",
+        "no": "Hayır"
+      },
+      "ineligibleTitle": "Üzgünüz, uygun değilsin",
+      "ineligibleText": "Bu LPP analiz hizmeti yalnızca daha önce İsviçre'de çalışmış ve 2. sütuna katkıda bulunmuş kişiler içindir. Durumun bu olmadığından, şu anda maalesef sana yardımcı olamıyoruz.",
+      "ineligibleBack": "Cevabımı değiştir",
       "objectiveQuestion": "Ne yapmak istiyorsun?",
       "situationQuestion": "Mevcut durumun nedir?",
       "yearsQuestion": "İsviçre'de kaç yıl çalıştın?",

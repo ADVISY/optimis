@@ -149,6 +149,10 @@ export function useLeadSubmission({ webhookUrl, formType, linkToLeadId, leadIdPr
       if (typeof normalizedFormData.yearsWorked === "string") {
         normalizedFormData.yearsWorked = yearsMap[normalizedFormData.yearsWorked] ?? normalizedFormData.yearsWorked;
       }
+      const workedMap: Record<string, string> = { yes: t("common.yes"), no: t("common.no") };
+      if (typeof normalizedFormData.workedInSwitzerland === "string") {
+        normalizedFormData.workedInSwitzerland = workedMap[normalizedFormData.workedInSwitzerland] ?? normalizedFormData.workedInSwitzerland;
+      }
     }
 
     // Professional insurance: translate legalForm + combine insuranceTypes
@@ -512,6 +516,7 @@ export function useLeadSubmission({ webhookUrl, formType, linkToLeadId, leadIdPr
         message: "Message",
       },
       "lpp-libre-passage": {
+        workedInSwitzerland: "A travaillé en Suisse",
         objective: "Objectif",
         situation: "Situation actuelle",
         yearsWorked: "Années travaillées en Suisse",

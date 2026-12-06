@@ -1573,6 +1573,14 @@
     "lpp": {
       "title": "Prüfe dein BVG-Guthaben in 1 Minute",
       "description": "Kostenlos • Unverbindlich • 100% vertraulich",
+      "workedQuestion": "Hast du bereits in der Schweiz gearbeitet?",
+      "worked": {
+        "yes": "Ja",
+        "no": "Nein"
+      },
+      "ineligibleTitle": "Leider bist du nicht berechtigt",
+      "ineligibleText": "Diese BVG-Analyse ist nur für Personen gedacht, die bereits in der Schweiz gearbeitet und in die 2. Säule eingezahlt haben. Da dies bei dir nicht der Fall ist, können wir dir im Moment leider nicht weiterhelfen.",
+      "ineligibleBack": "Antwort ändern",
       "objectiveQuestion": "Was möchtest du tun?",
       "situationQuestion": "Was ist deine aktuelle Situation?",
       "yearsQuestion": "Wie viele Jahre hast du in der Schweiz gearbeitet?",

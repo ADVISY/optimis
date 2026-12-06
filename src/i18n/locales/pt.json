@@ -678,6 +678,14 @@
     "lpp": {
       "title": "Verifica o teu haver LPP em 1 minuto",
       "description": "Gratuito • Sem compromisso • 100% confidencial",
+      "workedQuestion": "Já trabalhaste na Suíça?",
+      "worked": {
+        "yes": "Sim",
+        "no": "Não"
+      },
+      "ineligibleTitle": "Lamentamos, não és elegível",
+      "ineligibleText": "Este serviço de análise LPP destina-se apenas a pessoas que já trabalharam na Suíça e contribuíram para o 2.º pilar. Como não é o teu caso, de momento não podemos ajudar-te.",
+      "ineligibleBack": "Alterar a minha resposta",
       "objectiveQuestion": "O que queres fazer?",
       "situationQuestion": "Qual é a tua situação atual?",
       "yearsQuestion": "Quantos anos trabalhaste na Suíça?",
