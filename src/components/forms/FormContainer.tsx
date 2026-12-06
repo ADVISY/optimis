@@ -130,7 +130,7 @@ const FormContainer = ({
             ref={scopeRef}
             data-form-container
             onFocus={handleFocusIn}
-            className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden animate-fade-in text-emerald-900"
+            className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden animate-fade-in pb-5 md:pb-6 text-emerald-900"
           >
             {children}
           </div>

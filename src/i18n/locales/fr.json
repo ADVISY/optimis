@@ -1913,7 +1913,9 @@
   },
   "lpp": {
     "heroBadge": "Avoirs LPP / Libre passage",
-    "heroTitle": "Avoirs LPP : récupérez votre 2e pilier oublié",
+    "heroTitle": "Tu as peut-être des milliers de francs oubliés en Suisse",
+    "heroTitleMobile": "Des milliers de francs oubliés ?",
+    "socialProof": "Déjà plus de 9 000 Suisses ont retrouvé leurs avoirs",
     "heroSubtitle": "Vous avez travaillé en Suisse ? Votre argent LPP peut être en attente sans que vous le sachiez.",
     "averageLabel": "En moyenne par personne",
     "heroCheckCta": "Vérifiez gratuitement votre situation en 1 minute",

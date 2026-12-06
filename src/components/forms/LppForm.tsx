@@ -193,6 +193,8 @@ const LppForm = () => {
       currentStep={currentStep}
       totalSteps={TOTAL_STEPS}
       clientName={formData.firstName}
+      product="lpp"
+      guideMessages={["30 secondes, et tu sais si de l'argent t'attend."]}
     >
       {/* Step 1: Eligibility — a déjà travaillé en Suisse ? */}
       <FormStep isActive={currentStep === 1}>

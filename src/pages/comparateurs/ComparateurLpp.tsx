@@ -9,9 +9,13 @@ const ComparateurLpp = () => {
   return (
     <FormAppShell>
       <FormHero
-        title={t("lpp.heroTitle", "AVOIRS LPP : RÉCUPÉREZ VOTRE 2E PILIER OUBLIÉ")}
-        titleMobile={t("lpp.heroTitleMobile", { defaultValue: "AVOIRS LPP OUBLIÉS" })}
+        title={t("lpp.heroTitle", "Tu as peut-être des milliers de francs oubliés en Suisse")}
+        titleMobile={t("lpp.heroTitleMobile", { defaultValue: "Des milliers de francs oubliés ?" })}
       />
+
+      <p className="mx-auto max-w-2xl shrink-0 text-center text-xs md:text-sm font-semibold text-emerald-700 mb-2 md:mb-3">
+        ✅ {t("lpp.socialProof", "Déjà plus de 9 000 Suisses ont retrouvé leurs avoirs")}
+      </p>
 
       <LppForm />
     </FormAppShell>
