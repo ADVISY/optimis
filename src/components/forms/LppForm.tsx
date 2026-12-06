@@ -17,7 +17,7 @@ import { Button } from "@/components/ui/button";
 import { PhoneInputCH } from "@/components/forms/PhoneInputCH";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
-import { Lock, User, Phone, Info, ArrowLeft } from "lucide-react";
+import { Lock, User, Phone, Info, ArrowLeft, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface LppFormData {
@@ -32,7 +32,7 @@ interface LppFormData {
   phone: string;
 }
 
-const TOTAL_STEPS = 7;
+const TOTAL_STEPS = 8;
 
 const LppForm = () => {
   const { t } = useTranslation();
@@ -97,22 +97,34 @@ const LppForm = () => {
 
   const isValidDate = (d: string) => /^\d{2}\/\d{2}\/\d{4}$/.test(d);
 
+  // Score de potentiel qualitatif (JAMAIS de montant -> FINMA).
+  const computePotential = (): "high" | "medium" | "low" => {
+    let score = 0;
+    if (formData.yearsWorked === "30-plus") score += 3;
+    else if (formData.yearsWorked === "20-plus") score += 2;
+    else if (formData.yearsWorked === "10-plus") score += 1;
+    if (["self-employed", "unemployed", "other"].includes(formData.situation)) score += 1;
+    if (formData.objective === "find") score += 1;
+    return score >= 3 ? "high" : score >= 1 ? "medium" : "low";
+  };
+
   const validateStep = (step: number): boolean => {
     switch (step) {
       case 1: return formData.workedInSwitzerland === "yes";
       case 2: return formData.objective !== "";
       case 3: return formData.situation !== "";
       case 4: return formData.yearsWorked !== "";
-      case 5: return isValidDate(formData.birthDate);
-      case 6: return formData.firstName.trim() !== "" && formData.lastName.trim() !== "";
-      case 7: return isValidEmail(formData.email) && isValidPhone(formData.phone);
+      case 5: return true; // Resultat instantane (pas de saisie)
+      case 6: return isValidDate(formData.birthDate);
+      case 7: return formData.firstName.trim() !== "" && formData.lastName.trim() !== "";
+      case 8: return isValidEmail(formData.email) && isValidPhone(formData.phone);
       default: return true;
     }
   };
 
   const getStepErrors = (step: number): Record<string, string> => {
-    if (step === 6) return getIdentityErrors(formData.firstName, formData.lastName);
-    if (step === 7) return getContactErrors(formData.email, formData.phone);
+    if (step === 7) return getIdentityErrors(formData.firstName, formData.lastName);
+    if (step === 8) return getContactErrors(formData.email, formData.phone);
     return {};
   };
 
@@ -308,8 +320,45 @@ const LppForm = () => {
         </div>
       </FormStep>
 
-      {/* Step 5: Birth date */}
+      {/* Step 5: Résultat instantané (récompense avant les coordonnées) */}
       <FormStep isActive={currentStep === 5}>
+        {(() => {
+          const level = computePotential();
+          const badge = level === "high"
+            ? t("forms.lpp.result.badgeHigh", "Potentiel élevé")
+            : level === "medium"
+              ? t("forms.lpp.result.badgeMedium", "Potentiel modéré")
+              : t("forms.lpp.result.badgeLow", "À vérifier");
+          const msg = level === "high"
+            ? t("forms.lpp.result.messageHigh", "Les personnes dans ta situation ont souvent plusieurs comptes de libre passage oubliés en Suisse.")
+            : level === "medium"
+              ? t("forms.lpp.result.messageMedium", "Ta situation a pu laisser un ou plusieurs avoirs de 2e pilier en attente.")
+              : t("forms.lpp.result.messageLow", "Même une courte carrière en Suisse peut avoir laissé un avoir oublié.");
+          return (
+            <div className="animate-fade-in flex flex-col items-center gap-3 py-2 text-center md:gap-4 md:py-4">
+              <div className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 md:h-20 md:w-20">
+                <Sparkles className="h-7 w-7 text-emerald-600 md:h-10 md:w-10" />
+              </div>
+              <span className="rounded-full bg-primary px-4 py-1.5 text-xs font-black uppercase tracking-wide text-white md:text-sm">
+                {badge}
+              </span>
+              <h3 className="max-w-md text-base font-black leading-tight text-emerald-950 md:text-2xl">
+                {t("forms.lpp.result.heading", "Ton profil indique un potentiel d'avoirs dispersés")}
+              </h3>
+              <p className="max-w-md text-sm leading-snug text-emerald-800/80 md:text-base">{msg}</p>
+              <p className="text-sm font-bold text-primary md:text-lg">
+                {t("forms.lpp.result.cta", "Lance ta recherche gratuite 👇")}
+              </p>
+              <p className="max-w-md text-[10px] leading-snug text-emerald-700/60 md:text-xs">
+                {t("forms.lpp.result.disclaimer", "Résultat indicatif selon tes réponses. Ne constitue pas un conseil financier. Aucun montant n'est garanti.")}
+              </p>
+            </div>
+          );
+        })()}
+      </FormStep>
+
+      {/* Step 6: Birth date */}
+      <FormStep isActive={currentStep === 6}>
         <div className="space-y-3 md:space-y-6">
           <p className="text-xs md:text-base font-medium text-foreground mb-2 md:mb-4">{t("forms.lpp.birthDateQuestion")}</p>
           <FormFieldWrapper label={t("forms.lpp.birthDate")} htmlFor="birthDate" required>
@@ -335,8 +384,8 @@ const LppForm = () => {
         </div>
       </FormStep>
 
-      {/* Step 6: Identity */}
-      <FormStep isActive={currentStep === 6}>
+      {/* Step 7: Identity */}
+      <FormStep isActive={currentStep === 7}>
         <div className="space-y-3 md:space-y-6">
           <div className="text-center mb-3 md:mb-6">
             <div className="inline-flex items-center justify-center w-10 h-10 md:w-16 md:h-16 rounded-full bg-primary/10 mb-2 md:mb-4">
@@ -366,8 +415,8 @@ const LppForm = () => {
         </div>
       </FormStep>
 
-      {/* Step 7: Contact */}
-      <FormStep isActive={currentStep === 7}>
+      {/* Step 8: Contact */}
+      <FormStep isActive={currentStep === 8}>
         <div className="space-y-3 md:space-y-6">
           <div className="text-center mb-3 md:mb-6">
             <div className="inline-flex items-center justify-center w-10 h-10 md:w-16 md:h-16 rounded-full bg-primary/10 mb-2 md:mb-4">

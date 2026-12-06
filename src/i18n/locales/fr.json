@@ -1659,6 +1659,17 @@
         "plus10": "Plus de 10 ans",
         "plus20": "Plus de 20 ans",
         "plus30": "Plus de 30 ans"
+      },
+      "result": {
+        "badgeHigh": "Potentiel élevé",
+        "badgeMedium": "Potentiel modéré",
+        "badgeLow": "À vérifier",
+        "heading": "Ton profil indique un potentiel d'avoirs dispersés",
+        "messageHigh": "Les personnes dans ta situation ont souvent plusieurs comptes de libre passage oubliés en Suisse.",
+        "messageMedium": "Ta situation a pu laisser un ou plusieurs avoirs de 2e pilier en attente.",
+        "messageLow": "Même une courte carrière en Suisse peut avoir laissé un avoir oublié.",
+        "cta": "Lance ta recherche gratuite 👇",
+        "disclaimer": "Résultat indicatif selon tes réponses. Ne constitue pas un conseil financier. Aucun montant n'est garanti."
       }
     },
     "realEstate": {
