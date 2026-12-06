@@ -82,7 +82,7 @@ const FormAppShell = ({ children, eyebrow, tagline, isolated, tiedPartner }: For
 
       {/* Scène du tunnel — verrouillée : occupe la hauteur restante, ne pousse pas la page */}
       <main className="flex-1 min-h-0 flex flex-col">
-        <div className="mx-auto flex w-full max-w-6xl flex-1 min-h-0 flex-col overflow-y-auto px-3 py-2 md:px-6 md:py-3">
+        <div className="mx-auto flex w-full max-w-6xl flex-1 min-h-0 flex-col overflow-hidden px-3 py-1.5 md:px-6 md:py-3">
           {(eyebrow || tagline) && (
             <div className="mb-2 shrink-0 text-center md:mb-3">
               {eyebrow && (
@@ -103,7 +103,7 @@ const FormAppShell = ({ children, eyebrow, tagline, isolated, tiedPartner }: For
       </main>
 
       {/* Ligne de réassurance minimale (pas de footer de site) */}
-      <footer className="w-full shrink-0 px-4 py-1.5 md:py-2">
+      <footer className="w-full shrink-0 px-4 py-1 md:py-1.5">
         {tiedPartner ? (
           <p className="mx-auto flex max-w-2xl items-center justify-center gap-2 text-[10px] font-medium text-emerald-700/70 md:text-[11px]">
             <span>{tiedPartner.label}</span>

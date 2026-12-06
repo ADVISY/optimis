@@ -18,7 +18,7 @@ interface FormHeroProps {
 }
 
 const FormHero = ({ title, titleMobile, className }: FormHeroProps) => (
-  <div className={cn("mx-auto max-w-3xl shrink-0 text-center mb-2 md:mb-3", className)}>
+  <div className={cn("mx-auto max-w-3xl shrink-0 text-center mb-1.5 md:mb-2", className)}>
     <div className="mb-1 flex justify-center gap-1" aria-hidden>
       {[...Array(5)].map((_, i) => (
         <span key={i} className="text-accent text-xs drop-shadow-sm md:text-sm">
@@ -26,7 +26,7 @@ const FormHero = ({ title, titleMobile, className }: FormHeroProps) => (
         </span>
       ))}
     </div>
-    <h1 className="font-heading text-base font-black uppercase leading-tight tracking-tight text-foreground sm:text-xl md:text-2xl lg:text-3xl">
+    <h1 className="font-heading text-base font-black uppercase leading-tight tracking-tight text-foreground sm:text-lg md:text-xl lg:text-2xl">
       {titleMobile ? (
         <>
           <span className="sm:hidden">{titleMobile}</span>

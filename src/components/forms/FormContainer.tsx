@@ -74,7 +74,7 @@ const FormContainer = ({
       </div>
 
       {/* Mascotte compacte au-dessus des questions (mobile) */}
-      <div className="md:hidden shrink-0 mb-2">
+      <div className="md:hidden shrink-0 mb-1.5">
         <FormGuide
           currentStep={currentStep}
           totalSteps={totalSteps}
@@ -104,11 +104,11 @@ const FormContainer = ({
           <FormProgress
             currentStep={currentStep}
             totalSteps={totalSteps}
-            className="shrink-0 mb-2 md:mb-3 [&_*]:text-[11px] md:[&_*]:text-sm [&_.h-2]:h-1 md:[&_.h-2]:h-1.5 [&_.h-3]:h-1 md:[&_.h-3]:h-1.5"
+            className="shrink-0 mb-1.5 md:mb-3 [&_*]:text-[11px] md:[&_*]:text-sm [&_.h-2]:h-1 md:[&_.h-2]:h-1.5 [&_.h-3]:h-1 md:[&_.h-3]:h-1.5"
           />
 
           {/* Titre de l'étape (figé) */}
-          <div className="shrink-0 mb-2 md:mb-4 space-y-1">
+          <div className="shrink-0 mb-1.5 md:mb-2 space-y-0.5 md:space-y-1">
             <h2
               className={`font-heading font-black leading-tight text-emerald-950 ${
                 isLarge
@@ -119,7 +119,7 @@ const FormContainer = ({
               {title}
             </h2>
             {description && (
-              <p className="text-xs md:text-base leading-snug text-emerald-700/80">
+              <p className="hidden text-xs md:text-base leading-snug text-emerald-700/80">
                 {description}
               </p>
             )}
@@ -130,14 +130,14 @@ const FormContainer = ({
             ref={scopeRef}
             data-form-container
             onFocus={handleFocusIn}
-            className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden animate-fade-in pb-5 md:pb-6 text-emerald-900"
+            className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden animate-fade-in pb-2 md:pb-3 text-emerald-900"
           >
             {children}
           </div>
 
           {/* Barre de navigation épinglée (toujours visible) */}
           {navigation && (
-            <div className="shrink-0 border-t border-emerald-100/70 pt-2 md:pt-3">
+            <div className="shrink-0 mt-2 md:mt-3 border-t border-emerald-100/70 pt-2 md:pt-2">
               {navigation}
             </div>
           )}

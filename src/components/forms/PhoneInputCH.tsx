@@ -102,7 +102,7 @@ export const PhoneInputCH = forwardRef<HTMLInputElement, PhoneInputCHProps>(
             emit(displayValue, newCountry);
           }}
           className={cn(
-            "h-12 md:h-14 rounded-md border border-input bg-background px-2 text-sm font-medium text-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500",
+            "h-11 md:h-14 rounded-md border border-input bg-background px-2 text-sm font-medium text-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500",
             hasError && "border-red-400"
           )}
         >
@@ -122,7 +122,7 @@ export const PhoneInputCH = forwardRef<HTMLInputElement, PhoneInputCHProps>(
           name={name}
           {...props}
           className={cn(
-            "h-12 md:h-14 text-base md:text-lg flex-1",
+            "h-11 md:h-14 text-base md:text-lg flex-1",
             hasError && "border-red-400"
           )}
         />

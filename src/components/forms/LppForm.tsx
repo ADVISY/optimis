@@ -207,11 +207,22 @@ const LppForm = () => {
       clientName={formData.firstName}
       product="lpp"
       guideMessages={["30 secondes, et tu sais si de l'argent t'attend."]}
+      navigation={
+        <FormNavigation
+          currentStep={currentStep}
+          totalSteps={TOTAL_STEPS}
+          onPrevious={previousStep}
+          onNext={handleNext}
+          isSubmitting={isSubmitting}
+          isLastStep={isLastStep}
+          canProceed={canProceed}
+        />
+      }
     >
       {/* Step 1: Eligibility — a déjà travaillé en Suisse ? */}
       <FormStep isActive={currentStep === 1}>
         <div className="space-y-2 md:space-y-3">
-          <p className="text-xs md:text-base font-medium text-foreground mb-2 md:mb-4">{t("forms.lpp.workedQuestion")}</p>
+          <p className="text-xs md:text-base font-medium text-foreground mb-1.5 md:mb-3">{t("forms.lpp.workedQuestion")}</p>
           <RadioGroup
             value={formData.workedInSwitzerland}
             onValueChange={(value) => { updateFormData({ workedInSwitzerland: value }); if (value === "yes") notify(); }}
@@ -222,14 +233,14 @@ const LppForm = () => {
                 key={option.value}
                 htmlFor={`worked-${option.value}`}
                 className={cn(
-                  "flex items-center space-x-3 p-3 md:p-4 border-2 rounded-xl cursor-pointer transition-all",
+                  "flex items-center space-x-3 p-2.5 border-2 rounded-xl cursor-pointer transition-all",
                   formData.workedInSwitzerland === option.value
                     ? "border-primary bg-primary/5"
                     : "border-border hover:border-primary/50"
                 )}
               >
                 <RadioGroupItem value={option.value} id={`worked-${option.value}`} />
-                <Label htmlFor={`worked-${option.value}`} className="text-sm md:text-lg cursor-pointer flex-1">{option.label}</Label>
+                <Label htmlFor={`worked-${option.value}`} className="text-sm md:text-base cursor-pointer flex-1">{option.label}</Label>
               </label>
             ))}
           </RadioGroup>
@@ -239,7 +250,7 @@ const LppForm = () => {
       {/* Step 2: Objective */}
       <FormStep isActive={currentStep === 2}>
         <div className="space-y-2 md:space-y-3">
-          <p className="text-xs md:text-base font-medium text-foreground mb-2 md:mb-4">{t("forms.lpp.objectiveQuestion")}</p>
+          <p className="text-xs md:text-base font-medium text-foreground mb-1.5 md:mb-3">{t("forms.lpp.objectiveQuestion")}</p>
           <RadioGroup
             value={formData.objective}
             onValueChange={(value) => { updateFormData({ objective: value }); notify(); }}
@@ -250,14 +261,14 @@ const LppForm = () => {
                 key={option.value}
                 htmlFor={`objective-${option.value}`}
                 className={cn(
-                  "flex items-center space-x-3 p-3 md:p-4 border-2 rounded-xl cursor-pointer transition-all",
+                  "flex items-center space-x-3 p-2.5 border-2 rounded-xl cursor-pointer transition-all",
                   formData.objective === option.value
                     ? "border-primary bg-primary/5"
                     : "border-border hover:border-primary/50"
                 )}
               >
                 <RadioGroupItem value={option.value} id={`objective-${option.value}`} />
-                <Label htmlFor={`objective-${option.value}`} className="text-sm md:text-lg cursor-pointer flex-1">{option.label}</Label>
+                <Label htmlFor={`objective-${option.value}`} className="text-sm md:text-base cursor-pointer flex-1">{option.label}</Label>
               </label>
             ))}
           </RadioGroup>
@@ -267,7 +278,7 @@ const LppForm = () => {
       {/* Step 3: Situation */}
       <FormStep isActive={currentStep === 3}>
         <div className="space-y-2 md:space-y-3">
-          <p className="text-xs md:text-base font-medium text-foreground mb-2 md:mb-4">{t("forms.lpp.situationQuestion")}</p>
+          <p className="text-xs md:text-base font-medium text-foreground mb-1.5 md:mb-3">{t("forms.lpp.situationQuestion")}</p>
           <RadioGroup
             value={formData.situation}
             onValueChange={(value) => { updateFormData({ situation: value }); notify(); }}
@@ -278,14 +289,14 @@ const LppForm = () => {
                 key={option.value}
                 htmlFor={`situation-${option.value}`}
                 className={cn(
-                  "flex items-center space-x-3 p-3 md:p-4 border-2 rounded-xl cursor-pointer transition-all",
+                  "flex items-center space-x-3 p-2.5 border-2 rounded-xl cursor-pointer transition-all",
                   formData.situation === option.value
                     ? "border-primary bg-primary/5"
                     : "border-border hover:border-primary/50"
                 )}
               >
                 <RadioGroupItem value={option.value} id={`situation-${option.value}`} />
-                <Label htmlFor={`situation-${option.value}`} className="text-sm md:text-lg cursor-pointer flex-1">{option.label}</Label>
+                <Label htmlFor={`situation-${option.value}`} className="text-sm md:text-base cursor-pointer flex-1">{option.label}</Label>
               </label>
             ))}
           </RadioGroup>
@@ -295,7 +306,7 @@ const LppForm = () => {
       {/* Step 4: Years worked */}
       <FormStep isActive={currentStep === 4}>
         <div className="space-y-2 md:space-y-3">
-          <p className="text-xs md:text-base font-medium text-foreground mb-2 md:mb-4">{t("forms.lpp.yearsQuestion")}</p>
+          <p className="text-xs md:text-base font-medium text-foreground mb-1.5 md:mb-3">{t("forms.lpp.yearsQuestion")}</p>
           <RadioGroup
             value={formData.yearsWorked}
             onValueChange={(value) => { updateFormData({ yearsWorked: value }); notify(); }}
@@ -306,14 +317,14 @@ const LppForm = () => {
                 key={option.value}
                 htmlFor={`years-${option.value}`}
                 className={cn(
-                  "flex items-center space-x-3 p-3 md:p-4 border-2 rounded-xl cursor-pointer transition-all",
+                  "flex items-center space-x-3 p-2.5 border-2 rounded-xl cursor-pointer transition-all",
                   formData.yearsWorked === option.value
                     ? "border-primary bg-primary/5"
                     : "border-border hover:border-primary/50"
                 )}
               >
                 <RadioGroupItem value={option.value} id={`years-${option.value}`} />
-                <Label htmlFor={`years-${option.value}`} className="text-sm md:text-lg cursor-pointer flex-1">{option.label}</Label>
+                <Label htmlFor={`years-${option.value}`} className="text-sm md:text-base cursor-pointer flex-1">{option.label}</Label>
               </label>
             ))}
           </RadioGroup>
@@ -335,21 +346,21 @@ const LppForm = () => {
               ? t("forms.lpp.result.messageMedium", "Ta situation a pu laisser un ou plusieurs avoirs de 2e pilier en attente.")
               : t("forms.lpp.result.messageLow", "Même une courte carrière en Suisse peut avoir laissé un avoir oublié.");
           return (
-            <div className="animate-fade-in flex flex-col items-center gap-3 py-2 text-center md:gap-4 md:py-4">
-              <div className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 md:h-20 md:w-20">
-                <Sparkles className="h-7 w-7 text-emerald-600 md:h-10 md:w-10" />
+            <div className="animate-fade-in flex flex-col items-center gap-1.5 py-1 text-center md:gap-3 md:py-3">
+              <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-emerald-100 md:h-16 md:w-16">
+                <Sparkles className="h-6 w-6 text-emerald-600 md:h-8 md:w-8" />
               </div>
-              <span className="rounded-full bg-primary px-4 py-1.5 text-xs font-black uppercase tracking-wide text-white md:text-sm">
+              <span className="rounded-full bg-primary px-3 py-1 text-xs font-black uppercase tracking-wide text-white md:text-sm">
                 {badge}
               </span>
-              <h3 className="max-w-md text-base font-black leading-tight text-emerald-950 md:text-2xl">
+              <h3 className="max-w-md text-sm font-black leading-tight text-emerald-950 md:text-2xl">
                 {t("forms.lpp.result.heading", "Ton profil indique un potentiel d'avoirs dispersés")}
               </h3>
-              <p className="max-w-md text-sm leading-snug text-emerald-800/80 md:text-base">{msg}</p>
-              <p className="text-sm font-bold text-primary md:text-lg">
+              <p className="max-w-md text-xs leading-snug text-emerald-800/80 md:text-base">{msg}</p>
+              <p className="text-xs font-bold text-primary md:text-lg">
                 {t("forms.lpp.result.cta", "Lance ta recherche gratuite 👇")}
               </p>
-              <p className="max-w-md text-[10px] leading-snug text-emerald-700/60 md:text-xs">
+              <p className="max-w-md text-[10px] leading-tight text-emerald-700/60 md:text-xs">
                 {t("forms.lpp.result.disclaimer", "Résultat indicatif selon tes réponses. Ne constitue pas un conseil financier. Aucun montant n'est garanti.")}
               </p>
             </div>
@@ -359,8 +370,8 @@ const LppForm = () => {
 
       {/* Step 6: Birth date */}
       <FormStep isActive={currentStep === 6}>
-        <div className="space-y-3 md:space-y-6">
-          <p className="text-xs md:text-base font-medium text-foreground mb-2 md:mb-4">{t("forms.lpp.birthDateQuestion")}</p>
+        <div className="space-y-2.5 md:space-y-5">
+          <p className="text-xs md:text-base font-medium text-foreground mb-1.5 md:mb-3">{t("forms.lpp.birthDateQuestion")}</p>
           <FormFieldWrapper label={t("forms.lpp.birthDate")} htmlFor="birthDate" required>
             <Input
               id="birthDate"
@@ -386,9 +397,9 @@ const LppForm = () => {
 
       {/* Step 7: Identity */}
       <FormStep isActive={currentStep === 7}>
-        <div className="space-y-3 md:space-y-6">
-          <div className="text-center mb-3 md:mb-6">
-            <div className="inline-flex items-center justify-center w-10 h-10 md:w-16 md:h-16 rounded-full bg-primary/10 mb-2 md:mb-4">
+        <div className="space-y-2.5 md:space-y-5">
+          <div className="text-center mb-2 md:mb-4">
+            <div className="hidden md:inline-flex items-center justify-center w-9 h-9 md:w-14 md:h-14 rounded-full bg-primary/10 mb-1.5 md:mb-3">
               <User className="h-5 w-5 md:h-8 md:w-8 text-primary" />
             </div>
             <h3 className="text-sm md:text-xl font-semibold">{t("forms.contact.almostDone")}</h3>
@@ -417,13 +428,13 @@ const LppForm = () => {
 
       {/* Step 8: Contact */}
       <FormStep isActive={currentStep === 8}>
-        <div className="space-y-3 md:space-y-6">
-          <div className="text-center mb-3 md:mb-6">
-            <div className="inline-flex items-center justify-center w-10 h-10 md:w-16 md:h-16 rounded-full bg-primary/10 mb-2 md:mb-4">
+        <div className="space-y-2 md:space-y-5">
+          <div className="text-center mb-2 md:mb-4">
+            <div className="hidden md:inline-flex items-center justify-center w-9 h-9 md:w-14 md:h-14 rounded-full bg-primary/10 mb-1.5 md:mb-3">
               <Phone className="h-5 w-5 md:h-8 md:w-8 text-primary" />
             </div>
             <h3 className="text-sm md:text-xl font-semibold">{t("forms.lpp.ctaFinal")}</h3>
-            <p className="text-xs md:text-base text-muted-foreground">{t("forms.contact.contactStepDescription")}</p>
+            <p className="hidden md:block text-xs md:text-base text-muted-foreground">{t("forms.contact.contactStepDescription")}</p>
           </div>
 
           <FormFieldWrapper label={t("forms.contact.email")} htmlFor="email" required error={stepErrors.email}>
@@ -447,23 +458,12 @@ const LppForm = () => {
             />
           </FormFieldWrapper>
 
-          <div className="flex items-center gap-2 p-2 md:p-4 bg-muted/50 rounded-lg">
+          <div className="flex items-center gap-2 p-1 md:p-4 bg-muted/50 rounded-lg">
             <Lock className="h-4 w-4 md:h-5 md:w-5 text-muted-foreground flex-shrink-0" />
             <p className="text-[10px] md:text-sm text-muted-foreground">{t("forms.contact.privacyNote")}</p>
           </div>
         </div>
       </FormStep>
-
-      <FormNavigation
-        currentStep={currentStep}
-        totalSteps={TOTAL_STEPS}
-        onPrevious={previousStep}
-        onNext={handleNext}
-        isSubmitting={isSubmitting}
-        isLastStep={isLastStep}
-        canProceed={canProceed}
-
-      />
 
     </FormContainer>
     <SmsVerificationModal {...otpModalProps} />

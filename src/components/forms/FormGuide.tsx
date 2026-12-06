@@ -225,7 +225,7 @@ const SpeechBubble = ({
   <div
     className={cn(
       "relative rounded-2xl border border-emerald-200 bg-white text-emerald-900 shadow-sm",
-      compact ? "px-3 py-2 text-sm" : "px-4 py-3 text-[15px] leading-snug",
+      compact ? "px-3 py-1.5 text-xs" : "px-4 py-3 text-[15px] leading-snug",
     )}
   >
     {/* Petite pointe de la bulle : vers le bas (desktop) ou vers la gauche (mobile) */}
@@ -306,7 +306,7 @@ const FormGuide = ({
     return (
       <div
         className={cn(
-          "flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/60 p-2.5 backdrop-blur",
+          "flex items-center gap-2.5 rounded-2xl border border-emerald-200 bg-emerald-50/60 p-2 backdrop-blur",
           className,
         )}
       >
@@ -314,7 +314,7 @@ const FormGuide = ({
           <img
             src={mascotHead}
             alt="Mascotte Optimis"
-            className="h-14 w-14 rounded-full bg-white object-cover object-top ring-2 ring-emerald-200"
+            className="h-9 w-9 rounded-full bg-white object-cover object-top ring-2 ring-emerald-200"
           />
           {/* Tenue métier (produit comparé) — épaule gauche */}
           {costume && (
