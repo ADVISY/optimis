@@ -8,41 +8,44 @@ import { Phone, Mail, MapPin } from "lucide-react";
 const Contact = () => {
   const { t } = useTranslation();
 
+  const infos = [
+    { icon: Phone, label: "Par téléphone", value: "+41 78 212 23 60", href: "tel:+41782122360" },
+    { icon: Mail, label: "Par email", value: "contact@le-comparateur-optimis.ch", href: "mailto:contact@le-comparateur-optimis.ch" },
+    { icon: MapPin, label: "Nos zones", value: "Genève, Vaud, Valais, Zurich, Zug" },
+  ];
+
   return (
     <Layout>
-      <div className="container py-12">
-        <h1 className="text-3xl font-bold mb-8">{t('contact.title')}</h1>
-        
-        <div className="grid md:grid-cols-2 gap-12">
-          <div className="space-y-8">
-            <section>
-              <h2 className="text-2xl font-semibold mb-4">{t('contact.getInTouch')}</h2>
-              <p className="text-muted-foreground mb-6">{t('contact.description')}</p>
-            </section>
+      <section className="container py-16 md:py-20">
+        <div className="max-w-2xl mb-12">
+          <span className="eyebrow">Un humain, pas un robot</span>
+          <h1 className="font-heading text-3xl md:text-4xl font-black mt-4 mb-3">{t('contact.title')}</h1>
+          <p className="text-lg text-muted-foreground">{t('contact.description')}</p>
+        </div>
 
-            <div className="space-y-4">
-              <div className="flex items-center gap-3">
-                <Phone className="h-5 w-5 text-primary" />
-                <span>+41 21 588 02 02</span>
+        <div className="grid lg:grid-cols-2 gap-10">
+          <div className="space-y-4">
+            {infos.map((info) => (
+              <div key={info.label} className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5 shadow-soft">
+                <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-optimis-mint text-optimis-green">
+                  <info.icon className="h-6 w-6" />
+                </span>
+                <div className="min-w-0">
+                  <p className="eyebrow">{info.label}</p>
+                  {info.href
+                    ? <a href={info.href} className="font-heading font-bold text-lg hover:text-optimis-gold break-all">{info.value}</a>
+                    : <p className="font-heading font-bold text-lg">{info.value}</p>}
+                </div>
               </div>
-              <div className="flex items-center gap-3">
-                <Mail className="h-5 w-5 text-primary" />
-                <span>info@optimis.ch</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <MapPin className="h-5 w-5 text-primary" />
-                <span>Lausanne, Suisse</span>
-              </div>
-            </div>
-
-            <section>
-              <h3 className="text-xl font-semibold mb-3">{t('contact.hoursTitle')}</h3>
+            ))}
+            <div className="rounded-2xl border border-border bg-card p-5 shadow-soft">
+              <p className="eyebrow mb-2">{t('contact.hoursTitle')}</p>
               <p className="text-muted-foreground">{t('contact.hoursContent')}</p>
-            </section>
+            </div>
           </div>
 
-          <div className="bg-card p-6 rounded-lg border">
-            <h2 className="text-xl font-semibold mb-6">{t('contact.formTitle')}</h2>
+          <div className="bg-card p-7 rounded-3xl border border-border shadow-card">
+            <h2 className="font-heading text-xl font-bold mb-6">{t('contact.formTitle')}</h2>
             <form className="space-y-4">
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
@@ -66,11 +69,11 @@ const Contact = () => {
                 <label className="text-sm font-medium mb-1 block">{t('contact.messageLabel')}</label>
                 <Textarea placeholder={t('contact.messagePlaceholder')} rows={4} />
               </div>
-              <Button type="submit" className="w-full">{t('common.send')}</Button>
+              <Button type="submit" size="lg" className="w-full">{t('common.send')}</Button>
             </form>
           </div>
         </div>
-      </div>
+      </section>
     </Layout>
   );
 };

@@ -3,10 +3,7 @@ import { Helmet } from "react-helmet-async";
 import Layout from "@/components/layout/Layout";
 import { buildFaqSchema } from "@/lib/seo";
 import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
+  Accordion, AccordionContent, AccordionItem, AccordionTrigger,
 } from "@/components/ui/accordion";
 
 const FAQ = () => {
@@ -23,7 +20,6 @@ const FAQ = () => {
     { question: t('faq.q8'), answer: t('faq.a8') },
   ];
 
-  // Schema FAQPage (le <Seo routeKey="faq"> au niveau route gère le reste du <head>).
   const faqSchema = buildFaqSchema(faqItems);
 
   return (
@@ -31,25 +27,28 @@ const FAQ = () => {
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
-      <div className="container py-12">
-        <h1 className="text-3xl font-bold mb-4">{t('faq.title')}</h1>
-        <p className="text-muted-foreground mb-8">{t('faq.subtitle')}</p>
-        
-        <div className="max-w-3xl">
-          <Accordion type="single" collapsible className="space-y-4">
+      <section className="container py-16 md:py-20">
+        <div className="max-w-2xl mx-auto text-center mb-12">
+          <span className="eyebrow">Questions fréquentes</span>
+          <h1 className="font-heading text-3xl md:text-4xl font-black mt-4 mb-3">{t('faq.title')}</h1>
+          <p className="text-lg text-muted-foreground">{t('faq.subtitle')}</p>
+        </div>
+
+        <div className="max-w-3xl mx-auto">
+          <Accordion type="single" collapsible className="space-y-3">
             {faqItems.map((item, index) => (
-              <AccordionItem key={index} value={`item-${index}`} className="border rounded-lg px-4">
-                <AccordionTrigger className="text-left hover:no-underline">
+              <AccordionItem key={index} value={`item-${index}`} className="border border-border rounded-2xl bg-card px-5 shadow-soft">
+                <AccordionTrigger className="text-left font-heading font-semibold hover:no-underline py-5">
                   {item.question}
                 </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground">
+                <AccordionContent className="text-muted-foreground pb-5">
                   {item.answer}
                 </AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
         </div>
-      </div>
+      </section>
     </Layout>
   );
 };

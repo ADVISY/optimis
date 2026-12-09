@@ -78,14 +78,14 @@ const Blog = () => {
   return (
     <Layout>
       {/* Header */}
-      <section className="gradient-optimis py-12 md:py-16">
+      <section className="bg-background py-14 md:py-16 border-b border-border">
         <div className="container text-center">
-          <h1 className="mb-4 text-3xl font-bold text-foreground md:text-4xl lg:text-5xl">
-            Blog Optimis
+          <span className="eyebrow">Le blog Optimis</span>
+          <h1 className="font-heading text-3xl md:text-4xl lg:text-5xl font-black mt-4 mb-3">
+            Conseils &amp; guides assurance
           </h1>
-          <p className="mx-auto max-w-2xl text-muted-foreground">
-            Conseils, guides et actualités sur les assurances en Suisse pour
-            vous aider à faire les meilleurs choix.
+          <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
+            Tout pour faire les meilleurs choix d'assurance en Suisse, expliqué simplement.
           </p>
         </div>
       </section>
@@ -171,7 +171,7 @@ const Blog = () => {
                     </div>
                     
                     {/* Title */}
-                    <h2 className="mb-3 line-clamp-3 text-base font-bold uppercase leading-tight text-foreground">
+                    <h2 className="mb-3 line-clamp-3 font-heading text-base font-bold leading-tight text-foreground transition-colors group-hover:text-primary">
                       {post.title}
                     </h2>
                     

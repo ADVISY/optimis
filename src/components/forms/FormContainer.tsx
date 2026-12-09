@@ -68,9 +68,9 @@ const FormContainer = ({
     <div className={`relative w-full mx-auto flex min-h-0 flex-1 flex-col ${isLarge ? "max-w-6xl" : "max-w-5xl"}`}>
       {/* Halo de marque flottant (décoratif) */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute -left-10 top-8 h-40 w-40 rounded-full bg-emerald-300/20 blur-3xl" />
-        <div className="absolute right-0 top-1/3 h-32 w-32 rounded-full bg-amber-300/20 blur-3xl" />
-        <div className="absolute bottom-0 left-1/3 h-36 w-36 rounded-full bg-emerald-200/30 blur-3xl" />
+        <div className="absolute -left-10 top-8 h-40 w-40 rounded-full bg-optimis-green/15 blur-3xl" />
+        <div className="absolute right-0 top-1/3 h-32 w-32 rounded-full bg-optimis-gold/15 blur-3xl" />
+        <div className="absolute bottom-0 left-1/3 h-36 w-36 rounded-full bg-optimis-green/10 blur-3xl" />
       </div>
 
       {/* Mascotte compacte au-dessus des questions (mobile) */}
@@ -110,7 +110,7 @@ const FormContainer = ({
           {/* Titre de l'étape (figé) */}
           <div className="shrink-0 mb-1.5 md:mb-2 space-y-0.5 md:space-y-1">
             <h2
-              className={`font-heading font-black leading-tight text-emerald-950 ${
+              className={`font-heading font-black leading-tight text-foreground ${
                 isLarge
                   ? "text-lg md:text-2xl lg:text-3xl"
                   : "text-base md:text-xl lg:text-2xl"
@@ -119,7 +119,7 @@ const FormContainer = ({
               {title}
             </h2>
             {description && (
-              <p className="hidden text-xs md:text-base leading-snug text-emerald-700/80">
+              <p className="hidden text-xs md:text-base leading-snug text-muted-foreground">
                 {description}
               </p>
             )}
@@ -130,14 +130,14 @@ const FormContainer = ({
             ref={scopeRef}
             data-form-container
             onFocus={handleFocusIn}
-            className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden animate-fade-in pb-2 md:pb-3 text-emerald-900"
+            className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden animate-fade-in pb-2 md:pb-3 text-foreground"
           >
             {children}
           </div>
 
           {/* Barre de navigation épinglée (toujours visible) */}
           {navigation && (
-            <div className="shrink-0 mt-2 md:mt-3 border-t border-emerald-100/70 pt-2 md:pt-2">
+            <div className="shrink-0 mt-2 md:mt-3 border-t border-border pt-2 md:pt-2">
               {navigation}
             </div>
           )}

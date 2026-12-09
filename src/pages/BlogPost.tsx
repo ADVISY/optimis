@@ -153,10 +153,10 @@ const resolveHealthTopicCta = (slug: string): BlogCta | null => {
 // et la relancer en cours de lecture, sans attendre le CTA de fin d'article.
 // `not-prose` neutralise les styles typographiques du wrapper `prose`.
 const InlineBlogCta = ({ cta }: { cta: BlogCta }) => (
-  <aside className="not-prose my-8 rounded-xl border border-primary/20 bg-secondary/30 p-5 sm:p-6">
+  <aside className="not-prose my-8 rounded-2xl border border-optimis-gold/35 bg-optimis-mint/50 p-5 shadow-soft sm:p-6">
     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div>
-        <p className="text-base font-bold text-foreground">{cta.heading}</p>
+        <p className="font-heading text-lg font-bold text-foreground">{cta.heading}</p>
         <p className="mt-1 text-sm text-muted-foreground">{cta.subtext}</p>
       </div>
       <Button asChild className="shrink-0">
@@ -236,16 +236,25 @@ const BlogPost = () => {
         jsonLd={articleSchema}
       />
       {/* Header with title */}
-      <section className="bg-secondary/20 py-8 md:py-12">
+      <section className="bg-background py-8 md:py-12 border-b border-border">
         <div className="container">
           <LocalizedLink to="/blog">
-            <Button variant="ghost" size="sm" className="mb-4 gap-2 text-muted-foreground hover:text-foreground">
+            <Button variant="ghost" size="sm" className="mb-5 gap-2 text-muted-foreground hover:text-primary">
               <ArrowLeft className="h-4 w-4" />
               Retour au blog
             </Button>
           </LocalizedLink>
           <div className="mx-auto max-w-3xl text-center">
-            <h1 className="mb-4 text-2xl font-bold uppercase tracking-tight text-foreground md:text-3xl lg:text-4xl">
+            <div className="mb-4 flex flex-wrap items-center justify-center gap-3 text-sm text-muted-foreground">
+              <Badge className="rounded-full bg-optimis-mint px-3 py-1 text-xs font-semibold text-optimis-green">{post.category}</Badge>
+              {post.date && (
+                <span className="inline-flex items-center gap-1.5">
+                  <Calendar className="h-4 w-4" />
+                  {new Date(post.date).toLocaleDateString("fr-CH", { day: "numeric", month: "long", year: "numeric" })}
+                </span>
+              )}
+            </div>
+            <h1 className="font-heading text-3xl font-black leading-tight tracking-tight text-foreground md:text-4xl lg:text-5xl">
               {post.title}
             </h1>
           </div>
@@ -254,9 +263,9 @@ const BlogPost = () => {
 
       {/* Featured Image - Full width within container */}
       {post.image && (
-        <section className="bg-secondary/20 pb-8">
+        <section className="bg-background pt-8">
           <div className="container">
-            <div className="mx-auto max-w-4xl overflow-hidden rounded-xl">
+            <div className="mx-auto max-w-4xl overflow-hidden rounded-3xl shadow-card">
               <img
                 src={post.image}
                 alt={post.title}
@@ -271,7 +280,7 @@ const BlogPost = () => {
       {/* Content */}
       <article className="py-8 md:py-12">
         <div className="container">
-          <div className="prose prose-lg mx-auto max-w-3xl">
+          <div className="prose prose-lg mx-auto max-w-3xl prose-headings:font-heading prose-headings:tracking-tight prose-a:text-optimis-green prose-strong:text-foreground">
             {/* CTA haut d'article — capte l'intention avant la lecture */}
             <InlineBlogCta cta={cta} />
             {midIndex > 0 ? (
@@ -289,27 +298,23 @@ const BlogPost = () => {
       </article>
 
       {/* CTA contextuel — renvoie vers le formulaire lié à la catégorie de l'article */}
-      <section className="bg-secondary/30 py-12 md:py-16">
-        <div className="container text-center">
-          <h2 className="mb-4 text-2xl font-bold text-foreground">
-            {cta.heading}
-          </h2>
-          <p className="mx-auto mb-6 max-w-xl text-muted-foreground">
-            {cta.subtext}
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Button size="lg" asChild>
-              <LocalizedLink to={cta.to}>{cta.button}</LocalizedLink>
-            </Button>
-            <Button size="lg" variant="outline" asChild>
-              <a
-                href="https://calendly.com"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Prendre rendez-vous
-              </a>
-            </Button>
+      <section className="py-12 md:py-16">
+        <div className="container">
+          <div className="mx-auto max-w-4xl rounded-3xl bg-optimis-ink px-6 py-12 text-center text-white md:px-12">
+            <h2 className="mb-3 font-heading text-2xl font-black text-white md:text-3xl">
+              {cta.heading}
+            </h2>
+            <p className="mx-auto mb-7 max-w-xl text-white/80">
+              {cta.subtext}
+            </p>
+            <div className="flex flex-wrap justify-center gap-4">
+              <Button size="lg" variant="gold" asChild>
+                <LocalizedLink to={cta.to}>{cta.button}</LocalizedLink>
+              </Button>
+              <Button size="lg" variant="white" asChild>
+                <LocalizedLink to="/rendez-vous">Prendre rendez-vous</LocalizedLink>
+              </Button>
+            </div>
           </div>
         </div>
       </section>
@@ -318,17 +323,17 @@ const BlogPost = () => {
       {relatedPosts.length > 0 && (
         <section className="py-12 md:py-16">
           <div className="container">
-            <h2 className="mb-8 text-center text-2xl font-bold text-foreground">
+            <h2 className="mb-8 text-center font-heading text-2xl font-black text-foreground md:text-3xl">
               Articles similaires
             </h2>
-            <div className="grid gap-6 md:grid-cols-3">
+            <div className="grid gap-5 md:grid-cols-3">
               {relatedPosts.map((relatedPost) => (
-                <LocalizedLink key={relatedPost.id} to={`/blog/${relatedPost.slug}`}>
-                  <div className="rounded-lg border p-4 transition-all hover:border-primary hover:shadow-md">
-                    <Badge variant="secondary" className="mb-2 text-xs">
+                <LocalizedLink key={relatedPost.id} to={`/blog/${relatedPost.slug}`} className="group">
+                  <div className="h-full rounded-2xl border border-border bg-card p-6 shadow-soft transition-all hover:-translate-y-1 hover:shadow-card">
+                    <Badge className="mb-3 rounded-full bg-optimis-mint px-3 py-1 text-xs font-semibold text-optimis-green">
                       {relatedPost.category}
                     </Badge>
-                    <h3 className="line-clamp-2 font-semibold text-foreground">
+                    <h3 className="line-clamp-2 font-heading font-bold text-foreground transition-colors group-hover:text-primary">
                       {relatedPost.title}
                     </h3>
                     <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">

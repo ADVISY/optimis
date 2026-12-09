@@ -6,15 +6,10 @@ export interface OptionButtonItem {
 }
 
 interface OptionButtonsProps {
-  /** Valeur actuellement sélectionnée. */
   value: string;
-  /** Callback appelé avec la nouvelle valeur au clic. */
   onValueChange: (value: string) => void;
-  /** Liste des options (valeur + libellé affiché). */
   options: OptionButtonItem[];
-  /** Nombre de colonnes de la grille (défaut 3). */
   columns?: 2 | 3 | 4;
-  /** Libellé accessible du groupe. */
   ariaLabel?: string;
 }
 
@@ -26,8 +21,6 @@ const colClass: Record<number, string> = {
 
 /**
  * Groupe de petits boutons pour remplacer un <select> à choix restreint.
- * Utilisé dans tous les tunnels afin de réduire au maximum les sélecteurs
- * déroulants (franchise, tranches, oui/non enrichi, etc.).
  */
 export function OptionButtons({
   value,
@@ -52,10 +45,10 @@ export function OptionButtons({
             aria-checked={isSelected}
             onClick={() => onValueChange(opt.value)}
             className={cn(
-              "flex h-11 md:h-14 items-center justify-center rounded-xl border-2 bg-white px-2 text-center text-sm md:text-base font-medium leading-tight transition-all duration-200 hover:border-emerald-400 hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-1",
+              "flex h-11 md:h-14 items-center justify-center rounded-2xl border-2 bg-card px-2 text-center text-sm md:text-base font-medium leading-tight transition-all duration-200 hover:border-optimis-green/60 hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-1",
               isSelected
-                ? "border-primary ring-2 ring-primary/30 shadow-md text-primary"
-                : "border-emerald-100 text-gray-900",
+                ? "border-primary ring-2 ring-primary/25 shadow-md text-primary"
+                : "border-border text-foreground",
             )}
           >
             {opt.label}
