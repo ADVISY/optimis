@@ -180,15 +180,22 @@ export default function AdminLeads() {
   const { data: formCounts } = useQuery({
     queryKey: ["admin-leads-form-counts", filterStatut],
     queryFn: async () => {
-      let q = supabase.from("leads").select("source_formulaire");
-      if (filterStatut !== "all") q = q.eq("statut", filterStatut);
-      const { data, error } = await q;
-      if (error) throw error;
-      const counts: Record<string, number> = { all: 0 };
-      (data ?? []).forEach((row: any) => {
-        counts.all++;
-        const ft = row.source_formulaire ?? "unknown";
-        counts[ft] = (counts[ft] ?? 0) + 1;
+      // Compteurs exacts par type via head count : on NE récupère PAS les lignes.
+      // Sinon l'API Supabase (PostgREST) tronque la réponse à 1000 lignes et le
+      // compteur plafonne à 1000 dès qu'on dépasse ce nombre de leads.
+      const types = FORM_TYPES.filter((f) => f.value !== "all").map((f) => f.value);
+      const makeQuery = () => {
+        let q = supabase.from("leads").select("*", { count: "exact", head: true });
+        if (filterStatut !== "all") q = q.eq("statut", filterStatut);
+        return q;
+      };
+      const [allRes, ...typeRes] = await Promise.all([
+        makeQuery(),
+        ...types.map((t) => makeQuery().eq("source_formulaire", t)),
+      ]);
+      const counts: Record<string, number> = { all: allRes.count ?? 0 };
+      types.forEach((t, i) => {
+        counts[t] = typeRes[i].count ?? 0;
       });
       return counts;
     },
@@ -201,14 +208,18 @@ export default function AdminLeads() {
   const { data: counts } = useQuery({
     queryKey: ["admin-leads-counts"],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("leads")
-        .select("statut", { count: "exact" });
-      if (error) throw error;
-      const result = { nouveau: 0, distribue: 0, non_distribuable: 0, all: 0 };
-      (data ?? []).forEach((row: any) => {
-        result.all++;
-        if (row.statut in result) (result as any)[row.statut]++;
+      // Compteurs exacts par statut via head count (même raison que formCounts :
+      // éviter le plafond de 1000 lignes de l'API quand on compte côté client).
+      const statuts = ["nouveau", "distribue", "non_distribuable"] as const;
+      const [allRes, ...statutRes] = await Promise.all([
+        supabase.from("leads").select("*", { count: "exact", head: true }),
+        ...statuts.map((s) =>
+          supabase.from("leads").select("*", { count: "exact", head: true }).eq("statut", s)
+        ),
+      ]);
+      const result = { nouveau: 0, distribue: 0, non_distribuable: 0, all: allRes.count ?? 0 };
+      statuts.forEach((s, i) => {
+        result[s] = statutRes[i].count ?? 0;
       });
       return result;
     },
