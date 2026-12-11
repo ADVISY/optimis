@@ -48,6 +48,7 @@ export const localizedRoutes: LocalizedRoutes = {
   rendezVous: { fr: "rendez-vous", de: "termin", it: "appuntamento" },
   thankYouMortgage: { fr: "merci-hypotheque", de: "danke-hypothek", it: "grazie-ipoteca" },
   thankYouLpp: { fr: "merci-lpp", de: "danke-bvg", it: "grazie-lpp" },
+  thankYouPillar3: { fr: "merci-3a", de: "danke-3a", it: "grazie-3a" },
   thankYouRealEstate: { fr: "merci-estimation", de: "danke-immobilienbewertung", it: "grazie-valutazione" },
   thankYouPartner: { fr: "merci-partenaire", de: "danke-partner", it: "grazie-partner" },
   thankYouSubsidy: { fr: "merci-subside", de: "danke-praemienverbilligung", it: "grazie-riduzione-premi" },

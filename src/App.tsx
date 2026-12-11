@@ -34,6 +34,7 @@ import ThankYou from "./pages/ThankYou";
 import RendezVous from "./pages/RendezVous";
 import MerciHypotheque from "./pages/MerciHypotheque";
 import MerciLpp from "./pages/MerciLpp";
+import MerciPilier3 from "./pages/MerciPilier3";
 import { MerciEstimation, MerciPartenaire, MerciSubside, MerciResiliation, MerciPrenatal } from "./pages/MerciGeneric";
 import Insurances from "./pages/Insurances";
 import NotFound from "./pages/NotFound";
@@ -144,6 +145,7 @@ const LanguageRoutes = () => {
         {createLocalizedRoutes("rendezVous", <RendezVous />)}
         {createLocalizedRoutes("thankYouMortgage", <MerciHypotheque />)}
         {createLocalizedRoutes("thankYouLpp", <MerciLpp />)}
+        {createLocalizedRoutes("thankYouPillar3", <MerciPilier3 />)}
         {createLocalizedRoutes("thankYouRealEstate", <MerciEstimation />)}
         {createLocalizedRoutes("thankYouPartner", <MerciPartenaire />)}
         {createLocalizedRoutes("thankYouSubsidy", <MerciSubside />)}

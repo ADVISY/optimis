@@ -28,7 +28,7 @@ const TODAY = new Date().toISOString().slice(0, 10);
 
 // Pages à NE PAS indexer (tunnel / remerciement) + doublons de contenu.
 const EXCLUDE = new Set([
-  "thankYou", "thankYouMortgage", "thankYouLpp", "thankYouRealEstate",
+  "thankYou", "thankYouMortgage", "thankYouLpp", "thankYouPillar3", "thankYouRealEstate",
   "thankYouPartner", "thankYouSubsidy", "thankYouTermination", "thankYouPrenatal",
   "aboutAlt",
   // Tunnel de conversion (noindex) : la LP indexée /plan-premier-achat le référence.
