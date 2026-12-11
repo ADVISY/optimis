@@ -47,29 +47,29 @@ const MerciPilier3 = () => {
               <CheckCircle className="h-12 w-12 text-primary" />
             </div>
 
-            <h1 className="text-3xl md:text-4xl font-bold mb-4 text-foreground">
-              {t("thankYouPillar3.title", "C'est noté !")}
-            </h1>
-            <p className="text-lg text-muted-foreground mb-8 max-w-lg mx-auto">
-              {t("thankYouPillar3.message", "Votre demande 3e pilier est enregistrée. Un conseiller vous contacte très prochainement.")}
-            </p>
-
             {estimate && (
               <div className="bg-primary/10 border-2 border-primary/30 rounded-2xl p-6 md:p-8 mb-8">
                 <div className="flex items-center justify-center gap-2 mb-2 text-primary">
                   <PiggyBank className="h-6 w-6" />
                   <span className="font-semibold uppercase text-sm tracking-wide">
-                    {t("thankYouPillar3.estimateLabel", "Votre économie d'impôt estimée")}
+                    {t("thankYouPillar3.estimateLabel", "Vos résultats : économie d'impôt estimée")}
                   </span>
                 </div>
                 <p className="text-4xl md:text-5xl font-black text-primary mb-2">
                   CHF {formatCHF(estimate.low)} – {formatCHF(estimate.high)}
                 </p>
                 <p className="text-sm text-muted-foreground">
-                  {t("thankYouPillar3.estimateDetail", "par an, à titre indicatif. Votre conseiller vous donnera le montant exact selon votre déclaration.")}
+                  {t("thankYouPillar3.estimateDetail", "d'impôts en moins chaque année, en versant le maximum sur un 3e pilier. Estimation indicative selon le taux moyen de votre canton et de votre revenu : votre conseiller vous donnera le montant exact. Ne constitue pas un conseil fiscal ou financier.")}
                 </p>
               </div>
             )}
+
+            <h1 className="text-3xl md:text-4xl font-bold mb-4 text-foreground">
+              {t("thankYouPillar3.title", "Merci, votre demande est enregistrée !")}
+            </h1>
+            <p className="text-lg text-muted-foreground mb-8 max-w-lg mx-auto">
+              {t("thankYouPillar3.message", "Votre demande 3e pilier est enregistrée. Un conseiller vous contacte très prochainement.")}
+            </p>
 
             <div className="bg-card rounded-2xl border p-6 md:p-8 mb-8 text-left">
               <h2 className="text-xl font-semibold mb-4 text-foreground">

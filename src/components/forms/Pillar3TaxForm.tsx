@@ -214,18 +214,16 @@ const Pillar3TaxForm = () => {
     <p className="text-xs md:text-base font-medium text-foreground mb-1.5 md:mb-3">{text}</p>
   );
 
-  const alreadyMax = formData.contributionLevel === "max";
-
   return (
     <>
       <FormContainer
         title={t("forms.pillar3Tax.title", "Votre économie d'impôt 3e pilier")}
-        description={t("forms.pillar3Tax.description", "5 questions, résultat immédiat")}
+        description={t("forms.pillar3Tax.teaser.description", "5 questions, résultats envoyés gratuitement")}
         currentStep={currentStep}
         totalSteps={TOTAL_STEPS}
         clientName={formData.firstName}
         product="pilier3"
-        guideMessages={["30 secondes, et vous savez combien d'impôts vous pouvez économiser."]}
+        guideMessages={["30 secondes, et on vous envoie combien d'impôts vous pouvez économiser."]}
         navigation={
           <FormNavigation
             currentStep={currentStep}
@@ -268,31 +266,23 @@ const Pillar3TaxForm = () => {
             onChange={(v) => { updateFormData({ ageRange: v }); notify(); }} />
         </FormStep>
 
-        {/* Résultat instantané : la récompense AVANT les coordonnées */}
+        {/* Teaser : l'estimation est calculée mais révélée seulement après les coordonnées (/merci-3a) */}
         <FormStep isActive={currentStep === RESULT_STEP}>
           <div className="animate-fade-in flex flex-col items-center gap-1.5 py-1 text-center md:gap-3 md:py-3">
             <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-emerald-100 md:h-16 md:w-16">
               <PiggyBank className="h-6 w-6 text-emerald-600 md:h-8 md:w-8" />
             </div>
-            {estimate && (
-              <>
-                <p className="text-xs font-semibold uppercase tracking-wide text-emerald-800/80 md:text-sm">
-                  {alreadyMax
-                    ? t("forms.pillar3Tax.result.labelMax", "Votre 3e pilier vous fait économiser environ")
-                    : t("forms.pillar3Tax.result.label", "Vous pourriez économiser chaque année environ")}
-                </p>
-                <p className="font-heading text-3xl font-black leading-none text-primary md:text-5xl">
-                  CHF {formatCHF(estimate.low)} – {formatCHF(estimate.high)}
-                </p>
-                <p className="text-xs text-emerald-800/80 md:text-base">
-                  {t("forms.pillar3Tax.result.basis", "d'impôts, en versant jusqu'à CHF {{max}} par an", { max: formatCHF(estimate.maxContribution) })}
-                </p>
-              </>
-            )}
+            <p className="text-xs font-semibold uppercase tracking-wide text-emerald-800/80 md:text-sm">
+              {t("forms.pillar3Tax.teaser.label", "✅ Votre estimation est prête")}
+            </p>
+            <div className="flex items-center gap-2 rounded-xl border-2 border-dashed border-primary/30 bg-primary/5 px-4 py-2">
+              <Lock className="h-4 w-4 text-primary md:h-5 md:w-5" />
+              <span className="select-none font-heading text-2xl font-black leading-none text-primary blur-[12px] md:text-4xl" aria-hidden="true">
+                {estimate ? `CHF ${formatCHF(estimate.low)} – ${formatCHF(estimate.high)}` : "CHF ••'••• – ••'•••"}
+              </span>
+            </div>
             <p className="max-w-md text-xs leading-snug text-emerald-950 md:text-base">
-              {alreadyMax
-                ? t("forms.pillar3Tax.result.messageMax", "Bien joué. Mais selon où il est placé, votre 3a peut rapporter beaucoup plus : un conseiller compare gratuitement les frais et le rendement.")
-                : t("forms.pillar3Tax.result.message", "Un conseiller vous présente gratuitement les solutions adaptées (banque ou assurance) pour en profiter.")}
+              {t("forms.pillar3Tax.teaser.message", "Encore 2 petites infos et on vous envoie votre économie d'impôt + les solutions adaptées à votre profil, gratuitement.")}
             </p>
             {daysLeft > 0 && daysLeft <= 45 && (
               <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800 md:text-sm">
@@ -300,10 +290,7 @@ const Pillar3TaxForm = () => {
               </span>
             )}
             <p className="text-xs font-bold text-primary md:text-lg">
-              {t("forms.pillar3Tax.result.cta", "Recevez votre analyse gratuite 👇")}
-            </p>
-            <p className="max-w-md text-[10px] leading-tight text-emerald-700/60 md:text-xs">
-              {t("forms.pillar3Tax.result.disclaimer", "Estimation indicative selon un taux d'imposition moyen de votre canton et de votre tranche de revenu. Ne constitue pas un conseil fiscal ou financier. Le montant réel dépend de votre situation.")}
+              {t("forms.pillar3Tax.teaser.cta", "Recevoir mes résultats 👇")}
             </p>
           </div>
         </FormStep>
@@ -339,7 +326,7 @@ const Pillar3TaxForm = () => {
                 <Phone className="h-5 w-5 md:h-8 md:w-8 text-primary" />
               </div>
               <h3 className="text-sm md:text-xl font-semibold">
-                {t("forms.pillar3Tax.ctaFinal", "Où vous envoyer votre analyse gratuite ?")}
+                {t("forms.pillar3Tax.teaser.ctaFinal", "Où vous envoyer vos résultats ?")}
               </h3>
               <p className="hidden md:block text-xs md:text-base text-muted-foreground">{t("forms.contact.contactStepDescription")}</p>
             </div>
