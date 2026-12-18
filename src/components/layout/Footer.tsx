@@ -150,6 +150,13 @@ const Footer = () => {
                 </LocalizedLink>
               </li>
             </ul>
+            <LocalizedLink
+              to="/partenaires"
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-optimis-gold px-5 py-2.5 text-sm font-bold text-optimis-green-dark transition-transform hover:scale-105"
+            >
+              {t('footer.becomePartner', 'Devenir partenaire')}
+              <ArrowRight className="h-4 w-4" />
+            </LocalizedLink>
           </div>
 
           {/* Legal */}
@@ -196,10 +203,6 @@ const Footer = () => {
         <div className="mt-16 pt-8 border-t border-white/20 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-base text-white/80">
             © {new Date().getFullYear()} Optimis. {t('footer.allRightsReserved')}
-            {" · "}
-            <LocalizedLink to="/partenaires" className="text-xs text-white/40 hover:text-white/70 transition-colors">
-              {t('footer.partner', 'Partenaire')}
-            </LocalizedLink>
           </p>
           <p className="text-sm text-white/60">
             🇨🇭 {t('footer.madeInSwitzerland', { defaultValue: 'Conçu avec ❤️ en Suisse' })}
