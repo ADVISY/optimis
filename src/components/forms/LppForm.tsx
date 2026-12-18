@@ -97,16 +97,6 @@ const LppForm = () => {
 
   const isValidDate = (d: string) => /^\d{2}\/\d{2}\/\d{4}$/.test(d);
 
-  // Score de potentiel qualitatif (JAMAIS de montant -> FINMA).
-  const computePotential = (): "high" | "medium" | "low" => {
-    let score = 0;
-    if (formData.yearsWorked === "30-plus") score += 3;
-    else if (formData.yearsWorked === "20-plus") score += 2;
-    else if (formData.yearsWorked === "10-plus") score += 1;
-    if (["self-employed", "unemployed", "other"].includes(formData.situation)) score += 1;
-    if (formData.objective === "find") score += 1;
-    return score >= 3 ? "high" : score >= 1 ? "medium" : "low";
-  };
 
   const validateStep = (step: number): boolean => {
     switch (step) {
@@ -331,41 +321,31 @@ const LppForm = () => {
         </div>
       </FormStep>
 
-      {/* Step 5: Résultat instantané (récompense avant les coordonnées) */}
+      {/* Step 5: Teaser — l'analyse est prête, envoyée après les coordonnées */}
       <FormStep isActive={currentStep === 5}>
-        {(() => {
-          const level = computePotential();
-          const badge = level === "high"
-            ? t("forms.lpp.result.badgeHigh", "Potentiel élevé")
-            : level === "medium"
-              ? t("forms.lpp.result.badgeMedium", "Potentiel modéré")
-              : t("forms.lpp.result.badgeLow", "À vérifier");
-          const msg = level === "high"
-            ? t("forms.lpp.result.messageHigh", "Les personnes dans ta situation ont souvent plusieurs comptes de libre passage oubliés en Suisse.")
-            : level === "medium"
-              ? t("forms.lpp.result.messageMedium", "Ta situation a pu laisser un ou plusieurs avoirs de 2e pilier en attente.")
-              : t("forms.lpp.result.messageLow", "Même une courte carrière en Suisse peut avoir laissé un avoir oublié.");
-          return (
-            <div className="animate-fade-in flex flex-col items-center gap-1.5 py-1 text-center md:gap-3 md:py-3">
-              <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-emerald-100 md:h-16 md:w-16">
-                <Sparkles className="h-6 w-6 text-emerald-600 md:h-8 md:w-8" />
-              </div>
-              <span className="rounded-full bg-primary px-3 py-1 text-xs font-black uppercase tracking-wide text-white md:text-sm">
-                {badge}
-              </span>
-              <h3 className="max-w-md text-sm font-black leading-tight text-emerald-950 md:text-2xl">
-                {t("forms.lpp.result.heading", "Ton profil indique un potentiel d'avoirs dispersés")}
-              </h3>
-              <p className="max-w-md text-xs leading-snug text-emerald-800/80 md:text-base">{msg}</p>
-              <p className="text-xs font-bold text-primary md:text-lg">
-                {t("forms.lpp.result.cta", "Lance ta recherche gratuite 👇")}
-              </p>
-              <p className="max-w-md text-[10px] leading-tight text-emerald-700/60 md:text-xs">
-                {t("forms.lpp.result.disclaimer", "Résultat indicatif selon tes réponses. Ne constitue pas un conseil financier. Aucun montant n'est garanti.")}
-              </p>
-            </div>
-          );
-        })()}
+        <div className="animate-fade-in flex flex-col items-center gap-1.5 py-1 text-center md:gap-3 md:py-3">
+          <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-emerald-100 md:h-16 md:w-16">
+            <Sparkles className="h-6 w-6 text-emerald-600 md:h-8 md:w-8" />
+          </div>
+          <span className="rounded-full bg-primary px-3 py-1 text-xs font-black uppercase tracking-wide text-white md:text-sm">
+            {t("forms.lpp.teaser.badge", "✅ Pré-analyse terminée")}
+          </span>
+          <h3 className="max-w-md text-sm font-black leading-tight text-emerald-950 md:text-2xl">
+            {t("forms.lpp.teaser.heading", "Ta pré-analyse est prête")}
+          </h3>
+          <div className="flex items-center gap-2 rounded-xl border-2 border-dashed border-primary/30 bg-primary/5 px-4 py-2">
+            <Lock className="h-4 w-4 text-primary" />
+            <span className="select-none text-base font-black text-primary blur-[6px] md:text-2xl" aria-hidden="true">
+              CHF ••'•••
+            </span>
+          </div>
+          <p className="max-w-md text-xs leading-snug text-emerald-800/80 md:text-base">
+            {t("forms.lpp.teaser.message", "Encore quelques infos (date de naissance, nom, contact) et on t'envoie tes résultats gratuitement.")}
+          </p>
+          <p className="text-xs font-bold text-primary md:text-lg">
+            {t("forms.lpp.teaser.cta", "Recevoir mes résultats 👇")}
+          </p>
+        </div>
       </FormStep>
 
       {/* Step 6: Birth date */}
@@ -433,7 +413,7 @@ const LppForm = () => {
             <div className="hidden md:inline-flex items-center justify-center w-9 h-9 md:w-14 md:h-14 rounded-full bg-primary/10 mb-1.5 md:mb-3">
               <Phone className="h-5 w-5 md:h-8 md:w-8 text-primary" />
             </div>
-            <h3 className="text-sm md:text-xl font-semibold">{t("forms.lpp.ctaFinal")}</h3>
+            <h3 className="text-sm md:text-xl font-semibold">{t("forms.lpp.teaser.ctaFinal", "Où t'envoyer tes résultats ?")}</h3>
             <p className="hidden md:block text-xs md:text-base text-muted-foreground">{t("forms.contact.contactStepDescription")}</p>
           </div>
 

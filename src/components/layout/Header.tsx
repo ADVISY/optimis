@@ -15,6 +15,7 @@ import LanguageSwitcher from "@/components/LanguageSwitcher";
 import LocalizedLink from "@/components/LocalizedLink";
 import logo from "@/assets/logo.svg";
 import llamaMascot from "@/assets/llama-mascot.png";
+import { WHATSAPP_DISPLAY, whatsappUrl } from "@/lib/contact";
 
 const assurancesCategories = [
   { id: "sante", labelKey: "nav.healthInsurance", icon: HeartPulse, href: "/assurance-sante", subLinks: [
@@ -148,8 +149,8 @@ const Header = () => {
       </div>
       {/* Info bar */}
       <div className="hidden md:block bg-background border-b border-border text-sm text-muted-foreground">
-        <div className="container flex h-10 items-center justify-between">
-          <div>Un conseiller vous répond du lundi au samedi, de 9 h à 19 h · <a href="tel:+41782122360" className="font-semibold text-foreground hover:text-optimis-gold">+41 78 212 23 60</a></div>
+        <div className="container-wide flex h-10 items-center justify-between">
+          <div>Une question ? Écrivez-nous sur WhatsApp · <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="font-semibold text-foreground hover:text-optimis-gold">{WHATSAPP_DISPLAY}</a></div>
           <div className="flex items-center gap-5">
             <Link to="/connexion" className="hover:text-foreground">{t("nav.login", "Espace client")}</Link>
             <LocalizedLink to="/faq" className="hover:text-foreground">Aide</LocalizedLink>
@@ -158,7 +159,7 @@ const Header = () => {
       </div>
 
       <header className="sticky top-0 z-50 w-full bg-background/90 backdrop-blur-md border-b border-border">
-        <div className="container flex h-[72px] items-center gap-6">
+        <div className="container-wide flex h-[72px] items-center gap-6">
           <LocalizedLink to="/" className="flex items-center transition-transform hover:scale-105">
             <img src={logo} alt="Optimis" className="h-9" />
           </LocalizedLink>
@@ -185,7 +186,7 @@ const Header = () => {
 
           <div className="hidden lg:flex items-center gap-3 ml-auto">
             <LanguageSwitcher />
-            <Button asChild variant="white" size="sm"><LocalizedLink to="/assurance-sante">{t("common.getQuote2min", "Mon devis en 2 min")}</LocalizedLink></Button>
+            <Button asChild variant="white" size="sm"><LocalizedLink to="/comparer">{t("common.getQuote2min", "Mon devis en 2 min")}</LocalizedLink></Button>
             <Button asChild size="sm" className="gap-2"><LocalizedLink to="/rendez-vous"><Phone className="h-4 w-4" />{t("common.beCalledBack", "Être rappelé")}</LocalizedLink></Button>
           </div>
 
@@ -219,7 +220,7 @@ const Header = () => {
                   <div className="flex flex-col gap-3 pt-2">
                     <LanguageSwitcher />
                     <Button asChild className="w-full"><LocalizedLink to="/rendez-vous" onClick={() => setIsOpen(false)}>{t("common.beCalledBack", "Être rappelé")}</LocalizedLink></Button>
-                    <Button asChild variant="white" className="w-full"><LocalizedLink to="/assurance-sante" onClick={() => setIsOpen(false)}>{t("common.getQuote2min", "Mon devis en 2 min")}</LocalizedLink></Button>
+                    <Button asChild variant="white" className="w-full"><LocalizedLink to="/comparer" onClick={() => setIsOpen(false)}>{t("common.getQuote2min", "Mon devis en 2 min")}</LocalizedLink></Button>
                   </div>
                 </div>
               </SheetContent>

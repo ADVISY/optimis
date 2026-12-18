@@ -469,6 +469,10 @@ export function useLeadSubmission({ webhookUrl, formType, linkToLeadId, leadIdPr
         savingsAmount: "Montant d'épargne",
         investmentHorizon: "Horizon de placement",
         riskProfile: "Profil de risque",
+        contributionLevel: "Versement 3a actuel",
+        estimatedTaxSaving: "Économie d'impôt estimée",
+        ageRange: "Tranche d'âge",
+        funnel: "Tunnel",
       },
       "premier-achat": {
         // NB: on NE renomme PAS `age` (clé technique lue par l'edge + le trigger

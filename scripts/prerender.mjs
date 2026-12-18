@@ -33,7 +33,7 @@ const TEMPLATE_PATH = resolve(DIST, "index.html");
 
 // Pages à NE PAS prérender (tunnel/remerciement = noindex, + doublon aboutAlt).
 const EXCLUDE = new Set([
-  "thankYou", "thankYouMortgage", "thankYouLpp", "thankYouRealEstate",
+  "thankYou", "thankYouMortgage", "thankYouLpp", "thankYouPillar3", "thankYouRealEstate",
   "thankYouPartner", "thankYouSubsidy", "thankYouTermination", "thankYouPrenatal",
   "aboutAlt",
 ]);

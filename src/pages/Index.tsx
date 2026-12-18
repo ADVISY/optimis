@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import LocalizedLink from "@/components/LocalizedLink";
+import { WHATSAPP_DISPLAY, whatsappUrl } from "@/lib/contact";
 
 const solutions = [
   { img: "sante", title: "Assurance maladie", desc: "LAMal et complémentaires. C'est ici qu'on économise le plus.", href: "/assurance-sante", tile: "bg-optimis-mint" },
@@ -28,8 +29,8 @@ const Index = () => {
   return (
     <Layout>
       {/* HERO */}
-      <section className="relative overflow-hidden">
-        <div className="container grid lg:grid-cols-2 gap-10 items-center py-10 md:py-16">
+      <section className="relative overflow-hidden pt-0 md:pt-0 lg:pt-0">
+        <div className="container grid lg:grid-cols-2 gap-10 items-center pt-6 pb-10 md:pt-10 md:pb-16">
           <div className="animate-fade-in-up">
             <span className="eyebrow">Comparateur d'assurances indépendant · Suisse</span>
             <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-black mt-5 mb-5 max-w-[14ch]">
@@ -41,7 +42,7 @@ const Index = () => {
             </p>
             <div className="flex flex-wrap gap-4">
               <Button asChild size="lg"><LocalizedLink to="/rendez-vous">Être rappelé gratuitement</LocalizedLink></Button>
-              <Button asChild size="lg" variant="white"><LocalizedLink to="/assurance-sante">Mon devis en 2 min</LocalizedLink></Button>
+              <Button asChild size="lg" variant="white"><LocalizedLink to="/comparer">Comparer maintenant</LocalizedLink></Button>
             </div>
             <p className="mt-7 text-muted-foreground">
               <b className="font-heading text-foreground">+10 000</b> utilisateurs &nbsp;·&nbsp;
@@ -52,7 +53,16 @@ const Index = () => {
 
           <div className="relative flex justify-center items-center min-h-[420px] animate-fade-in">
             <div className="mascot-sun">
-              <img src="/illus/mascotte-optimis-hd.png" alt="Mascotte Optimis" className="w-[290px] md:w-[310px] relative z-10 animate-float drop-shadow-2xl" />
+              <video
+                src="/mascot/mascot-loop.webm"
+                poster="/illus/mascotte-optimis-hd.png"
+                autoPlay
+                muted
+                loop
+                playsInline
+                aria-label="Mascotte Optimis animée"
+                className="w-[370px] md:w-[470px] relative z-10 drop-shadow-2xl"
+              />
             </div>
             <div className="absolute top-4 right-0 md:right-2 z-20 max-w-[230px] bg-card border border-border rounded-2xl rounded-br-md p-4 shadow-card">
               <p className="font-heading font-bold mb-1">Bonjour, moi c'est Opti&nbsp;!</p>
@@ -93,7 +103,7 @@ const Index = () => {
             <span className="eyebrow">Un comparatif clair</span>
             <h2 className="text-3xl md:text-4xl font-black mt-4 mb-4">Deux ou trois offres, pas quarante.</h2>
             <p className="text-lg text-muted-foreground mb-7">Votre conseiller sélectionne les contrats qui correspondent vraiment à vos besoins et à votre budget, et vous dit en francs ce que chacun rembourse.</p>
-            <Button asChild size="lg"><LocalizedLink to="/assurance-sante">Recevoir mon comparatif</LocalizedLink></Button>
+            <Button asChild size="lg"><LocalizedLink to="/comparer">Recevoir mon comparatif</LocalizedLink></Button>
           </div>
           <div className="bg-card rounded-3xl border border-border shadow-premium p-7">
             <p className="eyebrow mb-5">Votre comparatif · exemple</p>
@@ -157,14 +167,14 @@ const Index = () => {
       <section className="bg-card border-y border-border">
         <div className="container py-20">
           <div className="max-w-2xl mx-auto text-center mb-12">
-            <span className="eyebrow">Un humain, pas un robot</span>
-            <h2 className="text-3xl md:text-4xl font-black mt-4">Parlez à un vrai conseiller</h2>
+            <span className="eyebrow">Toujours joignable</span>
+            <h2 className="text-3xl md:text-4xl font-black mt-4">Une question ? On vous répond</h2>
           </div>
           <div className="grid md:grid-cols-3 gap-5">
             <div className="bg-background rounded-3xl border border-border shadow-soft p-7">
-              <p className="eyebrow">Par téléphone</p>
-              <p className="font-heading font-extrabold text-2xl my-2.5">+41 78 212 23 60</p>
-              <p className="text-muted-foreground">Du lundi au samedi, de 9 h à 19 h. Un conseiller décroche, pas un robot.</p>
+              <p className="eyebrow">Sur WhatsApp</p>
+              <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="block font-heading font-extrabold text-2xl my-2.5 hover:text-optimis-gold">{WHATSAPP_DISPLAY}</a>
+              <p className="text-muted-foreground">Écrivez-nous à tout moment, on vous répond rapidement.</p>
             </div>
             <div className="bg-background rounded-3xl border border-border shadow-soft p-7">
               <p className="eyebrow">Être rappelé</p>

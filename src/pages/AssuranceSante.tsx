@@ -10,13 +10,6 @@ import CategoryHero from "@/components/home/CategoryHero";
 import StatsBar from "@/components/home/StatsBar";
 import { resolveLegacyImageUrl } from "@/data/legacyImageResolver";
 
-const partners = [
-  { name: "Generali", logo: resolveLegacyImageUrl("general-1.svg") },
-  { name: "Helsana", logo: resolveLegacyImageUrl("helsana-logo.svg") },
-  { name: "Groupe Mutuel", logo: resolveLegacyImageUrl("logo-groupe-mutuel.svg") },
-  { name: "SWICA", logo: resolveLegacyImageUrl("SWICA_Logo_Mobile.svg") },
-  { name: "Allianz", logo: resolveLegacyImageUrl("allianz-logo.svg") },
-];
 
 const AssuranceSante = ({ variant }: { variant?: "arrivant" } = {}) => {
   const { t } = useTranslation();
@@ -265,27 +258,6 @@ const AssuranceSante = ({ variant }: { variant?: "arrivant" } = {}) => {
         </div>
       </section>
 
-      <section className="py-16 bg-muted/30">
-        <div className="container">
-          <div className="text-center mb-10">
-            <h3 className="text-sm font-semibold text-primary mb-2">{t('common.partners')}</h3>
-            <p className="text-lg text-foreground">
-              {t('common.partnersDescription')}
-            </p>
-          </div>
-          <div className="flex flex-wrap justify-center items-center gap-8 md:gap-12">
-            {partners.map((partner) => (
-              <img
-                key={partner.name}
-                src={partner.logo}
-                alt={partner.name}
-                className="h-10 md:h-12 object-contain opacity-70 hover:opacity-100 transition-opacity"
-                loading="lazy"
-              />
-            ))}
-          </div>
-        </div>
-      </section>
 
       <section className="py-8 md:py-16">
         <div className="container px-4">

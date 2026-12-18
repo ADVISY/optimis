@@ -200,3 +200,23 @@
     scroll-margin-top: 20vh; scroll-margin-bottom: 40vh;
   }
 }
+
+/* Contenu : largeur confortable (plus large que par défaut, pas plein écran) */
+.container {
+  max-width: 1320px !important;
+  padding-left: 1.25rem !important;
+  padding-right: 1.25rem !important;
+}
+/* Barre de menu : large, presque plein écran */
+.container-wide {
+  width: 100%;
+  max-width: min(1680px, 96vw);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+@media (min-width: 768px) {
+  .container { padding-left: 2rem !important; padding-right: 2rem !important; }
+  .container-wide { padding-left: 2rem; padding-right: 2rem; }
+}

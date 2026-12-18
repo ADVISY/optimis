@@ -8,14 +8,7 @@ import { useNavigate } from "react-router-dom";
 import { useLocalizedPath } from "@/hooks/useLocalizedPath";
 import CategoryHero from "@/components/home/CategoryHero";
 import StatsBar from "@/components/home/StatsBar";
-import { resolveLegacyImageUrl } from "@/data/legacyImageResolver";
 
-const partners = [
-  { name: "Generali", logo: resolveLegacyImageUrl("general-1.svg") },
-  { name: "Allianz", logo: resolveLegacyImageUrl("allianz-logo.svg") },
-  { name: "AXA", logo: resolveLegacyImageUrl("0001_0003782804_2-640.jpg") },
-  { name: "Swiss Life", logo: resolveLegacyImageUrl("Swiss_Life_AG_logo.svg") },
-];
 
 const AssuranceVie = () => {
   const { t } = useTranslation();
@@ -188,24 +181,6 @@ const AssuranceVie = () => {
       </section>
 
       {/* Partners Section */}
-      <section className="py-16 bg-muted/30">
-        <div className="container">
-          <div className="text-center mb-10">
-            <h3 className="text-sm font-semibold text-primary mb-2">{t('common.partners')}</h3>
-            <p className="text-lg text-foreground">{t('common.partnersDescription')}</p>
-          </div>
-          <div className="flex flex-wrap justify-center items-center gap-8 md:gap-12">
-            {partners.map((partner) => (
-              <img
-                key={partner.name}
-                src={partner.logo}
-                alt={partner.name}
-                className="h-10 md:h-12 object-contain opacity-70 hover:opacity-100 transition-opacity"
-              />
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* CTA Section */}
       <section className="py-8 md:py-16">

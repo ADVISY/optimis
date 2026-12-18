@@ -697,7 +697,8 @@
     "allRightsReserved": "Tous droits réservés.",
     "ctaTitle": "Prêt à économiser sur vos assurances ?",
     "ctaDescription": "Comparez gratuitement et sans engagement les meilleures offres du marché.",
-    "madeInSwitzerland": "Fait avec ❤️ en Suisse"
+    "madeInSwitzerland": "Fait avec ❤️ en Suisse",
+    "partner": "Partenaire"
   },
   "mortgage": {
     "title": "Hypothèque",
@@ -950,7 +951,10 @@
     "hoursContent": "Lundi - Vendredi : 9h00 - 18h00. Notre équipe répond généralement dans les 24 heures ouvrées.",
     "formTitle": "Envoyez-nous un message",
     "messageLabel": "Votre message",
-    "messagePlaceholder": "Décrivez votre demande..."
+    "messagePlaceholder": "Décrivez votre demande...",
+    "chatTitle": "Une question ? Écrivez-nous sur WhatsApp",
+    "chatText": "Posez votre question par message, on vous répond rapidement. Pas de formulaire à remplir.",
+    "chatCta": "Discuter sur WhatsApp"
   },
   "forms": {
     "premierAchat": {
@@ -1565,7 +1569,6 @@
       "letterPreview": "Aperçu de la lettre",
       "letterSubject": "Objet : Résiliation de contrat",
       "letterBody": "Par la présente, je vous prie de résilier mon contrat à la date indiquée. Merci de me confirmer la résiliation par écrit.",
-      
       "effectiveDate": "Date d'effet",
       "downloadPDF": "Télécharger en PDF",
       "compareNew": "Comparer de nouvelles offres",
@@ -1670,6 +1673,13 @@
         "messageLow": "Même une courte carrière en Suisse peut avoir laissé un avoir oublié.",
         "cta": "Lance ta recherche gratuite 👇",
         "disclaimer": "Résultat indicatif selon tes réponses. Ne constitue pas un conseil financier. Aucun montant n'est garanti."
+      },
+      "teaser": {
+        "badge": "✅ Pré-analyse terminée",
+        "heading": "Ta pré-analyse est prête",
+        "message": "Encore quelques infos (date de naissance, nom, contact) et on t'envoie tes résultats gratuitement.",
+        "cta": "Recevoir mes résultats 👇",
+        "ctaFinal": "Où t'envoyer tes résultats ?"
       }
     },
     "realEstate": {
@@ -1701,6 +1711,39 @@
         "threeMonths": "Dans les 3 mois",
         "sixMonths": "Dans les 6 mois",
         "noRush": "Pas pressé / juste une estimation"
+      }
+    },
+    "pillar3Tax": {
+      "title": "Votre économie d'impôt 3e pilier",
+      "guide": "30 secondes, et on vous envoie combien d'impôts vous pouvez économiser.",
+      "statusQuestion": "Quelle est votre situation professionnelle ?",
+      "incomeQuestion": "Quel est votre revenu brut annuel ?",
+      "cantonQuestion": "Dans quel canton payez-vous vos impôts ?",
+      "contributionQuestion": "Avez-vous déjà un 3e pilier ?",
+      "ageQuestion": "Quel âge avez-vous ?",
+      "years": "ans",
+      "otherCanton": "Autre canton",
+      "objectiveTax": "Économies d'impôts",
+      "status": {
+        "employee": "Salarié(e)",
+        "selfEmployed": "Indépendant(e)",
+        "executive": "Cadre / dirigeant(e)",
+        "other": "Autre situation"
+      },
+      "contribution": {
+        "none": "Non, pas encore",
+        "partial": "Oui, mais je ne verse pas le maximum",
+        "max": "Oui, je verse le maximum"
+      },
+      "result": {
+        "deadline": "Plus que {{days}} jours pour verser avant le 31 décembre"
+      },
+      "teaser": {
+        "description": "5 questions, résultats envoyés gratuitement",
+        "label": "✅ Votre estimation est prête",
+        "message": "Encore 2 petites infos et on vous envoie votre économie d'impôt + les solutions adaptées à votre profil, gratuitement.",
+        "cta": "Recevoir mes résultats 👇",
+        "ctaFinal": "Où vous envoyer vos résultats ?"
       }
     }
   },
@@ -2208,5 +2251,15 @@
     "contactTitle": "Être contacté par Optimis",
     "thankYouTitle": "Merci pour votre demande",
     "thankYouDescription": "Un membre de notre équipe vous contactera dans les 24 heures pour discuter de votre partenariat."
+  },
+  "appShell": {
+    "backToSite": "Retour au site",
+    "trustLine": "Confidentiel · 100% gratuit · Sans engagement",
+    "mascotAlt": "Mascotte Optimis, votre conseiller"
+  },
+  "pillar3Tax": {
+    "heroTitle": "Combien d'impôts allez-vous récupérer avec un 3e pilier ?",
+    "heroTitleMobile": "Combien d'impôts allez-vous récupérer ?",
+    "subtitle": "Calcul gratuit selon votre canton · 30 secondes · Jusqu'à CHF 7'258 déductibles"
   }
 }

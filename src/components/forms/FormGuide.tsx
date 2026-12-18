@@ -276,7 +276,7 @@ const FormGuide = ({
   variant = "sidebar",
   className,
 }: FormGuideProps) => {
-  const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation();
   const lang: Lang = (["fr", "de", "it", "pt"].includes(i18n.language?.slice(0, 2))
     ? (i18n.language.slice(0, 2) as Lang)
     : "fr");
@@ -339,7 +339,7 @@ const FormGuide = ({
       <div className="relative">
         <img
           src={mascotSrc}
-          alt="Mascotte Optimis, votre conseiller"
+          alt={t("appShell.mascotAlt", "Mascotte Optimis, votre conseiller")}
           className="h-44 w-auto select-none drop-shadow-[0_10px_20px_rgba(20,83,45,0.18)] transition-all duration-500"
           draggable={false}
         />

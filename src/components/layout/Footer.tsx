@@ -1,8 +1,9 @@
-import { Phone, Mail, MapPin, ArrowRight } from "lucide-react";
+import { MessageCircle, Mail, MapPin, ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import LocalizedLink from "@/components/LocalizedLink";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/logo-white.svg";
+import { WHATSAPP_DISPLAY, whatsappUrl } from "@/lib/contact";
 
 const Footer = () => {
   const { t } = useTranslation();
@@ -42,10 +43,10 @@ const Footer = () => {
             <ul className="space-y-4">
               <li className="flex items-center gap-3 text-white/80">
                 <div className="p-2 rounded-lg bg-white/10">
-                  <Phone className="h-5 w-5 text-white" />
+                  <MessageCircle className="h-5 w-5 text-white" />
                 </div>
-                <a href="tel:+41782122360" className="text-base hover:text-optimis-gold transition-colors">
-                  +41 78 212 23 60
+                <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="text-base hover:text-optimis-gold transition-colors">
+                  WhatsApp : {WHATSAPP_DISPLAY}
                 </a>
               </li>
               <li className="flex items-center gap-3 text-white/80">
@@ -195,6 +196,10 @@ const Footer = () => {
         <div className="mt-16 pt-8 border-t border-white/20 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-base text-white/80">
             © {new Date().getFullYear()} Optimis. {t('footer.allRightsReserved')}
+            {" · "}
+            <LocalizedLink to="/partenaires" className="text-xs text-white/40 hover:text-white/70 transition-colors">
+              {t('footer.partner', 'Partenaire')}
+            </LocalizedLink>
           </p>
           <p className="text-sm text-white/60">
             🇨🇭 {t('footer.madeInSwitzerland', { defaultValue: 'Conçu avec ❤️ en Suisse' })}

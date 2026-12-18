@@ -642,7 +642,8 @@
     "allRightsReserved": "Alle Rechte vorbehalten.",
     "madeInSwitzerland": "Mit ❤️ in der Schweiz entwickelt",
     "ctaTitle": "Bereit zu sparen?",
-    "ctaDescription": "Vergleichen Sie kostenlos und unverbindlich die besten Angebote auf dem Markt."
+    "ctaDescription": "Vergleichen Sie kostenlos und unverbindlich die besten Angebote auf dem Markt.",
+    "partner": "Partner"
   },
   "mortgage": {
     "title": "Hypothek",
@@ -895,7 +896,10 @@
     "hoursContent": "Montag - Freitag: 9:00 - 18:00 Uhr. Unser Team antwortet in der Regel innerhalb von 24 Geschäftsstunden.",
     "formTitle": "Senden Sie uns eine Nachricht",
     "messageLabel": "Ihre Nachricht",
-    "messagePlaceholder": "Beschreiben Sie Ihr Anliegen..."
+    "messagePlaceholder": "Beschreiben Sie Ihr Anliegen...",
+    "chatTitle": "Eine Frage? Schreiben Sie uns auf WhatsApp",
+    "chatText": "Stellen Sie Ihre Frage per Nachricht, wir antworten schnell. Kein Formular nötig.",
+    "chatCta": "Auf WhatsApp schreiben"
   },
   "forms": {
     "premierAchat": {
@@ -1510,7 +1514,6 @@
       "letterPreview": "Vorschau des Schreibens",
       "letterSubject": "Betreff: Vertragskündigung",
       "letterBody": "Hiermit bitte ich Sie, meinen Vertrag zum angegebenen Datum zu kündigen. Bitte bestätigen Sie mir die Kündigung schriftlich.",
-      
       "effectiveDate": "Wirksamkeitsdatum",
       "downloadPDF": "Als PDF herunterladen",
       "compareNew": "Neue Angebote vergleichen",
@@ -1604,6 +1607,13 @@
         "plus10": "Mehr als 10 Jahre",
         "plus20": "Mehr als 20 Jahre",
         "plus30": "Mehr als 30 Jahre"
+      },
+      "teaser": {
+        "badge": "✅ Vorabanalyse abgeschlossen",
+        "heading": "Deine Vorabanalyse ist bereit",
+        "message": "Nur noch ein paar Angaben (Geburtsdatum, Name, Kontakt) – dann senden wir dir deine Ergebnisse kostenlos.",
+        "cta": "Meine Ergebnisse erhalten 👇",
+        "ctaFinal": "Wohin sollen wir deine Ergebnisse senden?"
       }
     },
     "realEstate": {
@@ -1635,6 +1645,39 @@
         "threeMonths": "Innerhalb von 3 Monaten",
         "sixMonths": "Innerhalb von 6 Monaten",
         "noRush": "Kein Zeitdruck / nur Bewertung"
+      }
+    },
+    "pillar3Tax": {
+      "title": "Ihre Steuerersparnis mit der Säule 3a",
+      "guide": "30 Sekunden – und wir senden Ihnen, wie viel Steuern Sie sparen können.",
+      "statusQuestion": "Wie ist Ihre berufliche Situation?",
+      "incomeQuestion": "Wie hoch ist Ihr jährliches Bruttoeinkommen?",
+      "cantonQuestion": "In welchem Kanton zahlen Sie Steuern?",
+      "contributionQuestion": "Haben Sie bereits eine Säule 3a?",
+      "ageQuestion": "Wie alt sind Sie?",
+      "years": "Jahre",
+      "otherCanton": "Anderer Kanton",
+      "objectiveTax": "Steuern sparen",
+      "status": {
+        "employee": "Angestellt",
+        "selfEmployed": "Selbstständig",
+        "executive": "Kader / Geschäftsleitung",
+        "other": "Andere Situation"
+      },
+      "contribution": {
+        "none": "Nein, noch nicht",
+        "partial": "Ja, aber ich zahle nicht den Maximalbetrag ein",
+        "max": "Ja, ich zahle den Maximalbetrag ein"
+      },
+      "result": {
+        "deadline": "Nur noch {{days}} Tage, um vor dem 31. Dezember einzuzahlen"
+      },
+      "teaser": {
+        "description": "5 Fragen, Ergebnisse kostenlos zugesandt",
+        "label": "✅ Ihre Schätzung ist bereit",
+        "message": "Nur noch 2 kurze Angaben – dann senden wir Ihnen Ihre Steuerersparnis und die passenden Lösungen für Ihr Profil, kostenlos.",
+        "cta": "Meine Ergebnisse erhalten 👇",
+        "ctaFinal": "Wohin sollen wir Ihre Ergebnisse senden?"
       }
     }
   },
@@ -2085,5 +2128,15 @@
     "contactTitle": "Von Optimis kontaktiert werden",
     "thankYouTitle": "Vielen Dank für Ihre Anfrage",
     "thankYouDescription": "Ein Mitglied unseres Teams wird Sie innerhalb von 24 Stunden kontaktieren, um Ihre Partnerschaft zu besprechen."
+  },
+  "appShell": {
+    "backToSite": "Zurück zur Website",
+    "trustLine": "Vertraulich · 100 % kostenlos · Unverbindlich",
+    "mascotAlt": "Optimis-Maskottchen, Ihr Berater"
+  },
+  "pillar3Tax": {
+    "heroTitle": "Wie viel Steuern können Sie mit einer Säule 3a sparen?",
+    "heroTitleMobile": "Wie viel Steuern können Sie sparen?",
+    "subtitle": "Kostenlose Berechnung nach Ihrem Kanton · 30 Sekunden · Bis zu CHF 7'258 abzugsfähig"
   }
 }

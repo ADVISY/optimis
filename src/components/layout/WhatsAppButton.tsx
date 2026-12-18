@@ -1,5 +1,6 @@
 import { MessageCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { whatsappUrl } from "@/lib/contact";
 
 interface WhatsAppButtonProps {
   /**
@@ -13,15 +14,11 @@ interface WhatsAppButtonProps {
 }
 
 const WhatsAppButton = ({ className, iconClassName }: WhatsAppButtonProps) => {
-  const phoneNumber = "41772756199";
-  const message = encodeURIComponent(
-    "Bonjour, j'aimerais obtenir plus d'informations sur vos services d'assurance."
-  );
-  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
+  const href = whatsappUrl();
 
   return (
     <a
-      href={whatsappUrl}
+      href={href}
       target="_blank"
       rel="noopener noreferrer"
       className={cn(

@@ -10,6 +10,7 @@ import { useTranslation } from "react-i18next";
 import Index from "./pages/Index";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
+import Comparer from "./pages/Comparer";
 import AssuranceVoiture from "./pages/AssuranceVoiture";
 import AssuranceSante from "./pages/AssuranceSante";
 import AssurancePrenatale from "./pages/AssurancePrenatale";
@@ -34,6 +35,7 @@ import ThankYou from "./pages/ThankYou";
 import RendezVous from "./pages/RendezVous";
 import MerciHypotheque from "./pages/MerciHypotheque";
 import MerciLpp from "./pages/MerciLpp";
+import MerciPilier3 from "./pages/MerciPilier3";
 import { MerciEstimation, MerciPartenaire, MerciSubside, MerciResiliation, MerciPrenatal } from "./pages/MerciGeneric";
 import Insurances from "./pages/Insurances";
 import NotFound from "./pages/NotFound";
@@ -128,6 +130,9 @@ const LanguageRoutes = () => {
         <Route path="/blog" element={<><Seo routeKey="blog" /><Blog /></>} />
         <Route path="/blog/:slug" element={<BlogPost />} />
 
+        {/* Hub de comparaison autonome (icônes → tunnels) */}
+        <Route path="/comparer" element={<Comparer />} />
+
         {/* Avis clients (soumission publique) */}
         <Route path="/avis" element={<Avis />} />
         
@@ -144,6 +149,7 @@ const LanguageRoutes = () => {
         {createLocalizedRoutes("rendezVous", <RendezVous />)}
         {createLocalizedRoutes("thankYouMortgage", <MerciHypotheque />)}
         {createLocalizedRoutes("thankYouLpp", <MerciLpp />)}
+        {createLocalizedRoutes("thankYouPillar3", <MerciPilier3 />)}
         {createLocalizedRoutes("thankYouRealEstate", <MerciEstimation />)}
         {createLocalizedRoutes("thankYouPartner", <MerciPartenaire />)}
         {createLocalizedRoutes("thankYouSubsidy", <MerciSubside />)}
@@ -244,6 +250,7 @@ export const AppRoutes = () => (
           <Route path="/resiliation" element={<Navigate to="/fr/resiliation" replace />} />
           <Route path="/blog" element={<Navigate to="/fr/blog" replace />} />
           <Route path="/blog/:slug" element={<Navigate to="/fr/blog/:slug" replace />} />
+          <Route path="/comparer" element={<Navigate to="/fr/comparer" replace />} />
           
           {/* Institutional pages without language prefix */}
           <Route path="/a-propos" element={<Navigate to="/fr/a-propos" replace />} />

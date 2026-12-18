@@ -647,7 +647,8 @@
     "allRightsReserved": "Tutti i diritti riservati.",
     "ctaTitle": "Pronti a risparmiare sulle vostre assicurazioni?",
     "ctaDescription": "Confrontate gratuitamente e senza impegno le migliori offerte sul mercato.",
-    "madeInSwitzerland": "Fatto con ❤️ in Svizzera"
+    "madeInSwitzerland": "Fatto con ❤️ in Svizzera",
+    "partner": "Partner"
   },
   "mortgage": {
     "title": "Ipoteca",
@@ -900,7 +901,10 @@
     "hoursContent": "Lunedì - Venerdì: 9:00 - 18:00. Il nostro team risponde generalmente entro 24 ore lavorative.",
     "formTitle": "Inviaci un messaggio",
     "messageLabel": "Il tuo messaggio",
-    "messagePlaceholder": "Descrivi la tua richiesta..."
+    "messagePlaceholder": "Descrivi la tua richiesta...",
+    "chatTitle": "Una domanda? Ci scriva su WhatsApp",
+    "chatText": "Ci invii la sua domanda per messaggio, rispondiamo rapidamente. Nessun modulo da compilare.",
+    "chatCta": "Scrivici su WhatsApp"
   },
   "forms": {
     "premierAchat": {
@@ -1515,7 +1519,6 @@
       "letterPreview": "Anteprima della lettera",
       "letterSubject": "Oggetto: Disdetta del contratto",
       "letterBody": "Con la presente, vi chiedo di disdire il mio contratto alla data indicata. Vi prego di confermare la disdetta per iscritto.",
-      
       "effectiveDate": "Data di efficacia",
       "downloadPDF": "Scarica PDF",
       "compareNew": "Confronta nuove offerte",
@@ -1609,6 +1612,13 @@
         "plus10": "Più di 10 anni",
         "plus20": "Più di 20 anni",
         "plus30": "Più di 30 anni"
+      },
+      "teaser": {
+        "badge": "✅ Pre-analisi completata",
+        "heading": "La tua pre-analisi è pronta",
+        "message": "Ancora qualche informazione (data di nascita, nome, contatto) e ti inviamo i tuoi risultati gratuitamente.",
+        "cta": "Ricevere i miei risultati 👇",
+        "ctaFinal": "Dove inviarti i risultati?"
       }
     },
     "realEstate": {
@@ -1640,6 +1650,39 @@
         "threeMonths": "Entro 3 mesi",
         "sixMonths": "Entro 6 mesi",
         "noRush": "Senza fretta / solo valutazione"
+      }
+    },
+    "pillar3Tax": {
+      "title": "Il suo risparmio fiscale con il 3° pilastro",
+      "guide": "30 secondi, e le inviamo quante imposte può risparmiare.",
+      "statusQuestion": "Qual è la sua situazione professionale?",
+      "incomeQuestion": "Qual è il suo reddito lordo annuo?",
+      "cantonQuestion": "In quale cantone paga le imposte?",
+      "contributionQuestion": "Ha già un 3° pilastro?",
+      "ageQuestion": "Quanti anni ha?",
+      "years": "anni",
+      "otherCanton": "Altro cantone",
+      "objectiveTax": "Risparmio fiscale",
+      "status": {
+        "employee": "Dipendente",
+        "selfEmployed": "Indipendente",
+        "executive": "Quadro / dirigente",
+        "other": "Altra situazione"
+      },
+      "contribution": {
+        "none": "No, non ancora",
+        "partial": "Sì, ma non verso l'importo massimo",
+        "max": "Sì, verso l'importo massimo"
+      },
+      "result": {
+        "deadline": "Solo {{days}} giorni per versare prima del 31 dicembre"
+      },
+      "teaser": {
+        "description": "5 domande, risultati inviati gratuitamente",
+        "label": "✅ La sua stima è pronta",
+        "message": "Ancora 2 piccole informazioni e le inviamo il suo risparmio fiscale + le soluzioni adatte al suo profilo, gratuitamente.",
+        "cta": "Ricevere i miei risultati 👇",
+        "ctaFinal": "Dove inviarle i risultati?"
       }
     }
   },
@@ -2090,5 +2133,15 @@
     "contactTitle": "Essere contattato da Optimis",
     "thankYouTitle": "Grazie per la tua richiesta",
     "thankYouDescription": "Un membro del nostro team ti contatterà entro 24 ore per discutere della tua partnership."
+  },
+  "appShell": {
+    "backToSite": "Torna al sito",
+    "trustLine": "Confidenziale · 100% gratuito · Senza impegno",
+    "mascotAlt": "Mascotte Optimis, il suo consulente"
+  },
+  "pillar3Tax": {
+    "heroTitle": "Quante imposte può risparmiare con un 3° pilastro?",
+    "heroTitleMobile": "Quante imposte può risparmiare?",
+    "subtitle": "Calcolo gratuito secondo il suo cantone · 30 secondi · Fino a CHF 7'258 deducibili"
   }
 }

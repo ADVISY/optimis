@@ -65,9 +65,9 @@ export const cantonTaxRates: Record<string, number> = {
   "JU": 0.25,   // Jura
 };
 
-// Legal maximum 3a contribution 2024/2025
-export const MAX_PILLAR3A_CONTRIBUTION_EMPLOYED = 7056; // CHF/year
-export const MAX_PILLAR3A_CONTRIBUTION_SELF_EMPLOYED = 35280; // CHF/year (20% of net income, max)
+// Legal maximum 3a contribution 2025/2026
+export const MAX_PILLAR3A_CONTRIBUTION_EMPLOYED = 7258; // CHF/year
+export const MAX_PILLAR3A_CONTRIBUTION_SELF_EMPLOYED = 36288; // CHF/year (20% of net income, max)
 
 // Retirement age in Switzerland
 export const RETIREMENT_AGE_MALE = 65;

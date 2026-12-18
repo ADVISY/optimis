@@ -80,6 +80,7 @@ export const NOINDEX_ROUTE_KEYS = new Set<string>([
   "thankYou",
   "thankYouMortgage",
   "thankYouLpp",
+  "thankYouPillar3",
   "thankYouRealEstate",
   "thankYouPartner",
   "thankYouSubsidy",
