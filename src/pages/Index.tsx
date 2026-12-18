@@ -53,16 +53,21 @@ const Index = () => {
 
           <div className="relative flex justify-center items-center min-h-[420px] animate-fade-in">
             <div className="mascot-sun">
+              {/* Opti fait un tour à 360° en boucle, fond transparent.
+                  .mov (HEVC + alpha) pour Safari/iOS en premier : Chrome et Firefox
+                  ne lisent pas video/quicktime et prennent le .webm (VP9 + alpha). */}
               <video
-                src="/mascot/mascot-loop.webm"
                 poster="/illus/mascotte-optimis-hd.png"
                 autoPlay
                 muted
                 loop
                 playsInline
-                aria-label="Mascotte Optimis animée"
+                aria-label="Mascotte Optimis qui tourne sur elle-même"
                 className="w-[370px] md:w-[470px] relative z-10 drop-shadow-2xl"
-              />
+              >
+                <source src="/mascot/opti-360.mov" type='video/quicktime; codecs="hvc1"' />
+                <source src="/mascot/opti-360.webm" type="video/webm" />
+              </video>
             </div>
             <div className="absolute top-4 right-0 md:right-2 z-20 max-w-[230px] bg-card border border-border rounded-2xl rounded-br-md p-4 shadow-card">
               <p className="font-heading font-bold mb-1">Bonjour, moi c'est Opti&nbsp;!</p>
