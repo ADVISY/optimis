@@ -717,9 +717,19 @@ export function useLeadSubmission({ webhookUrl, formType, linkToLeadId, leadIdPr
 
     try {
       // Use Edge Function to submit lead (proper server-side request)
-      const { data, error } = await supabase.functions.invoke('submit-lead', {
+      // Coupure réseau ou panne serveur (5xx) : on réessaie avec le même leadId
+      // avant d'afficher une erreur. Un refus (4xx) n'est pas réessayé.
+      let { data, error } = await supabase.functions.invoke('submit-lead', {
         body: leadData,
       });
+      for (const delay of [1000, 2500]) {
+        const status = (error as { context?: { status?: number } } | null)?.context?.status;
+        if (!error || (status !== undefined && status < 500)) break;
+        await new Promise((resolve) => setTimeout(resolve, delay));
+        ({ data, error } = await supabase.functions.invoke('submit-lead', {
+          body: leadData,
+        }));
+      }
 
       if (error) {
         console.error("Error from submit-lead function:", error);

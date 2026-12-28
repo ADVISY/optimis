@@ -72,7 +72,8 @@ const LppForm = () => {
   });
 
   const performSubmit = useCallback(async () => {
-    await submitLead(formData as unknown as Record<string, unknown>);
+    const sent = await submitLead(formData as unknown as Record<string, unknown>);
+    if (!sent) return;
     try {
       sessionStorage.setItem(
         "lpp_estimate_input",

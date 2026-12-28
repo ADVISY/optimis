@@ -118,7 +118,8 @@ const SubsidyForm = () => {
       currentInsurer: (insurerMap[formData.currentInsurer] ?? formData.currentInsurer) || "-",
       incomeRange: formData.incomeRange ? `CHF ${formData.incomeRange}` : "-",
     };
-    await submitLead(translatedData as unknown as Record<string, unknown>);
+    const sent = await submitLead(translatedData as unknown as Record<string, unknown>);
+    if (!sent) return;
     const incomeValue = parseInt(formData.incomeRange) || 0;
     setIsEligible(incomeValue > 0 && incomeValue <= 70000);
     setShowResults(true);

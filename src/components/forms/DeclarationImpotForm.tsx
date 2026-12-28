@@ -133,7 +133,8 @@ const DeclarationImpotForm = () => {
       incomeOver120k: formData.incomeOver120k ? yes : no,
     };
 
-    await submitLead(translatedData as unknown as Record<string, unknown>);
+    const sent = await submitLead(translatedData as unknown as Record<string, unknown>);
+    if (!sent) return;
     setShowResults(true);
     fireLeadConversion({
       pageKey: "merci-declaration-impot",

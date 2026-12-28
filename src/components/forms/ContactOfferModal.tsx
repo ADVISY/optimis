@@ -50,7 +50,7 @@ const ContactOfferModal = ({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    await submitLead({
+    const sent = await submitLead({
       ...contactData,
       offerDetails: offer ? {
         id: offer.id,
@@ -61,6 +61,7 @@ const ContactOfferModal = ({
       originalFormData: formData,
       requestType: contactType,
     });
+    if (!sent) return;
 
     fireLeadConversion({
       pageKey: `contact-${contactType}`,

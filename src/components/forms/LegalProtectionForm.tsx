@@ -108,7 +108,8 @@ const LegalProtectionForm = () => {
   }, []);
 
   const performSubmit = useCallback(async () => {
-    await submitLead(formData as unknown as Record<string, unknown>);
+    const sent = await submitLead(formData as unknown as Record<string, unknown>);
+    if (!sent) return;
     sessionStorage.setItem("lead_return_url", location.pathname); window.location.assign(localizedPath("/merci"));
   }, [formData, submitLead, navigate, localizedPath, location.pathname]);
 

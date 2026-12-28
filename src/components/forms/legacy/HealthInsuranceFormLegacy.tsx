@@ -205,7 +205,8 @@ const HealthInsuranceForm = () => {
 
   const performSubmit = useCallback(async () => {
     const leadData = prepareLeadData();
-    await submitLead(leadData);
+    const sent = await submitLead(leadData);
+    if (!sent) return;
 
     window.location.assign(localizedPath("/merci"));
   }, [formData, submitLead, navigate, localizedPath, location.pathname, i18n.language, prepareLeadData]);

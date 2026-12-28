@@ -138,7 +138,8 @@ const PrenatalInsuranceForm = () => {
       motherHasInsurance: yesNoMap[formData.motherHasInsurance] ?? formData.motherHasInsurance,
       motherInsurer: (insurerMap[formData.motherInsurer] ?? formData.motherInsurer) || "-",
     };
-    await submitLead(translated as unknown as Record<string, unknown>);
+    const sent = await submitLead(translated as unknown as Record<string, unknown>);
+    if (!sent) return;
     sessionStorage.setItem("lead_return_url", location.pathname); window.location.assign(localizedPath("/merci"));
   }, [formData, submitLead, t, navigate, localizedPath, location.pathname]);
 

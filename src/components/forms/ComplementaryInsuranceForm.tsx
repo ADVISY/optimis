@@ -171,7 +171,8 @@ const ComplementaryInsuranceForm = () => {
 
   const performSubmit = useCallback(async () => {
     const leadData = prepareLeadData();
-    await submitLead(leadData);
+    const sent = await submitLead(leadData);
+    if (!sent) return;
     sessionStorage.setItem("lead_return_url", location.pathname); window.location.assign(localizedPath("/merci"));
   }, [formData, submitLead, navigate, localizedPath, location.pathname]);
 

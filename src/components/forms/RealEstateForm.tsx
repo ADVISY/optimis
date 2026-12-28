@@ -73,7 +73,8 @@ const RealEstateForm = () => {
   });
 
   const performSubmit = useCallback(async () => {
-    await submitLead(formData as unknown as Record<string, unknown>);
+    const sent = await submitLead(formData as unknown as Record<string, unknown>);
+    if (!sent) return;
     window.location.assign(localizedPath("/merci-estimation"));
   }, [formData, submitLead, navigate, localizedPath]);
 

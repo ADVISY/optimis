@@ -147,7 +147,7 @@ const Pillar3TaxForm = () => {
 
   const performSubmit = useCallback(async () => {
     const estimateLabel = estimate ? `CHF ${formatCHF(estimate.low)} – ${formatCHF(estimate.high)} / an` : "-";
-    await submitLead({
+    const sent = await submitLead({
       firstName: formData.firstName,
       lastName: formData.lastName,
       email: formData.email,
@@ -163,6 +163,7 @@ const Pillar3TaxForm = () => {
       estimatedTaxSaving: estimateLabel,
       funnel: "tunnel-3a-impots",
     });
+    if (!sent) return;
     try {
       sessionStorage.setItem("pillar3_tax_estimate", JSON.stringify({
         low: estimate?.low, high: estimate?.high, contributionLevel: formData.contributionLevel,

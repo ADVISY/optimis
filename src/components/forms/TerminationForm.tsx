@@ -91,7 +91,8 @@ const TerminationForm = () => {
   });
 
   const performSubmit = useCallback(async () => {
-    await submitLead(formData as unknown as Record<string, unknown>);
+    const sent = await submitLead(formData as unknown as Record<string, unknown>);
+    if (!sent) return;
     setShowResults(true);
     fireLeadConversion({
       pageKey: "merci-resiliation",
