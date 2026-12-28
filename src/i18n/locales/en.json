@@ -551,7 +551,7 @@
     "taxBenefits": "The tax advantages",
     "taxBenefitsContent": "Contributions to pillar 3a are fully deductible from your taxable income, up to the annual ceiling.",
     "maxDeduction": "Up to CHF {{max3a}} in deductions per year",
-    "maxDeductionDesc": "For employees affiliated with a pension fund (2027)",
+    "maxDeductionDesc": "For employees affiliated with a pension fund ({{year}})",
     "readyToCompare": "Ready to compare offers?",
     "getEstimate": "Get a free, no-commitment estimate in just a few clicks.",
     "compareNow": "Compare now"
@@ -1736,7 +1736,7 @@
       "badge": "Health Insurance Comparator",
       "title": "Compare health insurance offers",
       "subtitle": "Find the best coverage at the best price in just a few minutes",
-      "heroTitle": "2026 COMPARATOR: THE CHEAPEST HEALTH INSURANCE",
+      "heroTitle": "{{year}} COMPARATOR: THE CHEAPEST HEALTH INSURANCE",
       "heroSubtitle": "Compare and get the best cover at the best price for your loved ones and yourself.",
       "heroBullet1": "In 2 minutes",
       "heroBullet2": "Over CHF 2,900 in savings",
@@ -1744,7 +1744,7 @@
     },
     "complementary": {
       "heroTitle": "SUPPLEMENTARY INSURANCE: COMPARE AND SAVE UP TO 40%",
-      "heroTitleMobile": "SUPPLEMENTARY 2026"
+      "heroTitleMobile": "SUPPLEMENTARY {{year}}"
     },
     "prenatal": {
       "heroTitle": "PRENATAL INSURANCE: PROTECT YOUR BABY BEFORE BIRTH",
@@ -1779,7 +1779,7 @@
       "badge": "Pillar 3 Comparator",
       "title": "Compare pillar 3 solutions",
       "subtitle": "Optimize your savings and reduce your taxes",
-      "heroTitle": "2026 PILLAR 3 COMPARATOR: FIND THE BEST OFFER",
+      "heroTitle": "{{year}} PILLAR 3 COMPARATOR: FIND THE BEST OFFER",
       "heroSubtitle": "Compare the best pillar 3 plans and maximize your tax savings.",
       "heroBullet1": "In 2 minutes",
       "heroBullet2": "Up to CHF 2,500 in tax savings",

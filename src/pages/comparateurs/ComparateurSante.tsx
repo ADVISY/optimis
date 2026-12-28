@@ -9,8 +9,8 @@ const ComparateurSante = () => {
   return (
     <FormAppShell>
       <FormHero
-        title={t("comparators.health.heroTitle", "COMPARATEUR 2026 : L'ASSURANCE MALADIE LA MOINS CHÈRE")}
-        titleMobile={t("comparators.health.heroTitleMobile", { defaultValue: "COMPARATEUR SANTÉ 2026" })}
+        title={t("comparators.health.heroTitle", "COMPARATEUR {{year}} : L'ASSURANCE MALADIE LA MOINS CHÈRE")}
+        titleMobile={t("comparators.health.heroTitleMobile", { defaultValue: "COMPARATEUR SANTÉ {{year}}" })}
       />
 
       <HealthInsuranceForm />

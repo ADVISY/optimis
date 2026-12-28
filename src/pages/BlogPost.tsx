@@ -8,7 +8,7 @@ import { parseWordPressContent } from "@/utils/parseWordPressContent";
 import NotFound from "./NotFound";
 import LocalizedLink from "@/components/LocalizedLink";
 import Seo from "@/components/Seo";
-import { SITE_URL } from "@/lib/seo";
+import { SITE_URL, YEAR } from "@/lib/seo";
 
 // ----------------------------------------------------------------------------
 // CTA contextuel par catégorie d'article (tunnel SEO → formulaire précis).
@@ -43,7 +43,7 @@ const CATEGORY_CTA: Record<string, BlogCta> = {
     to: "/assurance-maladie-landing",
     heading: "Réduisez vos primes d'assurance maladie",
     subtext:
-      "Comparez les caisses maladie et trouvez la couverture au meilleur prix pour 2026.",
+      `Comparez les caisses maladie et trouvez la couverture au meilleur prix pour ${YEAR}.`,
     button: "Comparer les assurances maladie",
   },
   "Aide assurance maladie": {

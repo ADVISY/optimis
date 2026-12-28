@@ -39,8 +39,9 @@ i18n
     supportedLngs: ['fr', 'de', 'it', 'en', 'pt', 'tr'],
     interpolation: {
       escapeValue: false,
-      // Plafond 3a de l'année en cours, utilisable partout via {{max3a}}
+      // Année et plafond 3a en cours, utilisables partout via {{year}} et {{max3a}}
       defaultVariables: {
+        year: String(new Date().getFullYear()),
         max3a: String(pillar3aLimits().employed).replace(/\B(?=(\d{3})+$)/g, "'"),
       },
     },

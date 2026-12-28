@@ -18,7 +18,7 @@ const Partenaires = () => {
     <FormAppShell eyebrow={t("partner.funnelEyebrow", "4 ans d'expertise assurance en Suisse")}>
       <FormHero
         title={t("partner.funnelTitle", "DES LEADS ASSURANCE EXCLUSIFS, PRÊTS À SIGNER")}
-        titleMobile={t("partner.funnelTitleMobile", "LEADS COURTIERS 2026")}
+        titleMobile={t("partner.funnelTitleMobile", "LEADS COURTIERS {{year}}")}
       />
 
       <PartnerForm />

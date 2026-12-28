@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import Layout from "@/components/layout/Layout";
 import Seo from "@/components/Seo";
+import { YEAR } from "@/lib/seo";
 import HealthInsuranceFormLegacy from "@/components/forms/legacy/HealthInsuranceFormLegacy";
 import { Shield, CheckCircle, Clock, BadgePercent, HeartPulse } from "lucide-react";
 
@@ -20,7 +21,7 @@ const LpGoogleSante = () => {
   return (
     <>
       <Seo
-        title="Comparateur assurance maladie 2026 – devis gratuit"
+        title={`Comparateur assurance maladie ${YEAR} – devis gratuit`}
         description="Comparez gratuitement les primes d'assurance maladie en Suisse et économisez. Devis rapide, sans engagement."
         canonicalPath="lp-google"
         noindex
@@ -37,7 +38,7 @@ const LpGoogleSante = () => {
                   ))}
                 </div>
                 <h1 className="font-heading text-xl sm:text-2xl md:text-3xl lg:text-4xl font-black leading-tight text-foreground tracking-tight uppercase mb-2">
-                  {t("comparators.health.heroTitle", "COMPARATEUR 2026 : L'ASSURANCE MALADIE LA MOINS CHÈRE")}
+                  {t("comparators.health.heroTitle", "COMPARATEUR {{year}} : L'ASSURANCE MALADIE LA MOINS CHÈRE")}
                 </h1>
                 <p className="text-sm md:text-base text-muted-foreground mb-3 max-w-xl mx-auto">
                   {t("comparators.health.heroSubtitle", "Comparez et obtenez les meilleures garanties au meilleur prix pour vos proches et vous-même.")}

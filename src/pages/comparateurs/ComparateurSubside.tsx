@@ -9,8 +9,8 @@ const ComparateurSubside = () => {
   return (
     <FormAppShell>
       <FormHero
-        title={t("comparators.subsidy.heroTitle", "DEMANDE EN LIGNE SUBSIDE 2026 : VÉRIFIEZ VOTRE DROIT AUX AIDES")}
-        titleMobile={t("comparators.subsidy.heroTitleMobile", { defaultValue: "SUBSIDE 2026" })}
+        title={t("comparators.subsidy.heroTitle", "DEMANDE EN LIGNE SUBSIDE {{year}} : VÉRIFIEZ VOTRE DROIT AUX AIDES")}
+        titleMobile={t("comparators.subsidy.heroTitleMobile", { defaultValue: "SUBSIDE {{year}}" })}
       />
 
       <SubsidyForm />

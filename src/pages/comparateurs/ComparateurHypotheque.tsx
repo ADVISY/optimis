@@ -10,7 +10,7 @@ const ComparateurHypotheque = () => {
     <FormAppShell>
       <FormHero
         title={t("comparators.mortgage.heroTitle")}
-        titleMobile={t("comparators.mortgage.heroTitleMobile", { defaultValue: "HYPOTHÈQUE 2026" })}
+        titleMobile={t("comparators.mortgage.heroTitleMobile", { defaultValue: "HYPOTHÈQUE {{year}}" })}
       />
 
       <MortgageForm />

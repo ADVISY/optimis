@@ -10,7 +10,7 @@ const ComparateurMenage = () => {
     <FormAppShell>
       <FormHero
         title={t("comparators.household.title")}
-        titleMobile={t("comparators.household.titleMobile", { defaultValue: "ASSURANCE MÉNAGE 2026" })}
+        titleMobile={t("comparators.household.titleMobile", { defaultValue: "ASSURANCE MÉNAGE {{year}}" })}
       />
 
       <HouseholdInsuranceForm />

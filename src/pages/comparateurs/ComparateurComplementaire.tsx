@@ -13,7 +13,7 @@ const ComparateurComplementaire = () => {
     <FormAppShell>
       <FormHero
         title={t("comparators.complementary.heroTitle", "ASSURANCE COMPLÉMENTAIRE : COMPAREZ ET ÉCONOMISEZ JUSQU'À 40%")}
-        titleMobile={t("comparators.complementary.heroTitleMobile", { defaultValue: "COMPLÉMENTAIRE 2026" })}
+        titleMobile={t("comparators.complementary.heroTitleMobile", { defaultValue: "COMPLÉMENTAIRE {{year}}" })}
       />
 
       <ComplementaryInsuranceForm />

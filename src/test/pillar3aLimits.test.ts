@@ -27,6 +27,8 @@ describe("plafond du pilier 3a selon l'année", () => {
     }
     for (const lng of ["fr", "de", "it", "en", "pt", "tr"]) {
       expect(i18n.t("lifeInsurance.maxDeduction", { lng })).toContain(label);
+      expect(i18n.t("lifeInsurance.maxDeductionDesc", { lng })).toContain(date.slice(0, 4));
+      expect(i18n.t("comparators.pillar3.heroTitle", { lng })).toContain(date.slice(0, 4));
     }
   });
 });
