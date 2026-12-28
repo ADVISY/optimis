@@ -1,6 +1,7 @@
 // Mortgage Calculation Utilities for Swiss Mortgages
 
 import { MortgageProduct, CURRENT_SARON_RATE } from "@/data/mortgageProducts";
+import { MAX_PILLAR3A_CONTRIBUTION_EMPLOYED } from "@/data/pillar3aProducts";
 
 export interface MortgageCalculationInput {
   loanAmount: number;
@@ -58,10 +59,6 @@ export interface MortgageSimulationResult {
 const MAX_DEBT_RATIO = 0.33;
 const MAINTENANCE_RATE = 0.01; // 1% of property value annually
 const IMPUTED_RATE = 0.05; // 5% imputed rate for affordability calculation
-
-// Maximum 3a contribution (2024)
-const MAX_3A_CONTRIBUTION_EMPLOYED = 7056;
-const MAX_3A_CONTRIBUTION_SELF_EMPLOYED = 35280;
 
 // Average marginal tax rate for 3a deduction estimate
 const AVG_MARGINAL_TAX_RATE = 0.30;
@@ -215,7 +212,7 @@ export function estimateEarlyExitPenalty(
 export function calculate3aSavings(
   loanAmount: number,
   duration: number,
-  annualContribution: number = MAX_3A_CONTRIBUTION_EMPLOYED,
+  annualContribution: number = MAX_PILLAR3A_CONTRIBUTION_EMPLOYED,
   marginalTaxRate: number = AVG_MARGINAL_TAX_RATE
 ): { totalContributions: number; taxSavings: number } {
   const totalContributions = annualContribution * duration;

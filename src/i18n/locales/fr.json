@@ -131,7 +131,7 @@
     "in2Minutes": "En 2 minutes",
     "prepareRetirement": "Préparez votre retraite",
     "save2700Taxes": "+ de 2700 CHF d'impôts",
-    "save7056Taxes": "Jusqu'à 7056 CHF d'impôts",
+    "save7056Taxes": "Jusqu'à CHF {{max3a}} déductibles",
     "mobileSubscriptions": "Abonnements de téléphone mobile",
     "save200": "+ de 200 CHF d'économies",
     "unlimitedWorld": "100% illimité dans le monde",
@@ -519,7 +519,7 @@
     "feature1": "En 2 minutes",
     "feature2": "Préparez votre retraite",
     "feature3": "+ de 2700 CHF d'impôts économisés",
-    "feature4": "Jusqu'à 7056 CHF d'impôts déductibles",
+    "feature4": "Jusqu'à CHF {{max3a}} déductibles",
     "capitalProtection": "Protection du capital",
     "capitalProtectionDesc": "Sécurisez votre épargne",
     "taxAdvantages": "Avantages fiscaux",
@@ -550,7 +550,7 @@
     "howToChooseContent": "Pour choisir la bonne assurance vie, évaluez vos besoins en protection et en épargne, comparez les rendements proposés et vérifiez les conditions de rachat.",
     "taxBenefits": "Les avantages fiscaux",
     "taxBenefitsContent": "Les versements dans le pilier 3a sont entièrement déductibles de votre revenu imposable, dans la limite du plafond annuel.",
-    "maxDeduction": "Jusqu'à 7'056 CHF de déduction par an",
+    "maxDeduction": "Jusqu'à CHF {{max3a}} de déduction par an",
     "maxDeductionDesc": "Pour les salariés affiliés à une caisse de pension (2027)",
     "readyToCompare": "Prêt à comparer les offres ?",
     "getEstimate": "Obtenez une estimation gratuite et sans engagement en quelques clics.",
@@ -563,7 +563,7 @@
     "thirdPillar": "3ème Pilier",
     "thirdPillarDesc": "Préparez votre retraite",
     "taxSavings": "Économies d'impôts",
-    "taxSavingsDesc": "Jusqu'à 7056 CHF/an",
+    "taxSavingsDesc": "Déduction jusqu'à CHF {{max3a}}/an",
     "freeAdvice": "Conseil gratuit",
     "freeAdviceDesc": "Sans engagement",
     "simulateTaxSavings": "Simulez vos économies d'impôts",
@@ -1237,7 +1237,7 @@
       "savingsAmount": "Montant d'épargne souhaité",
       "selectAmount": "Sélectionne un montant",
       "perMonth": "mois",
-      "maxAmount": "7056 CHF/an",
+      "maxAmount": "CHF {{max3a}}/an",
       "investmentHorizon": "Horizon de placement",
       "selectHorizon": "Sélectionne un horizon",
       "years": "ans",
@@ -2260,6 +2260,6 @@
   "pillar3Tax": {
     "heroTitle": "Combien d'impôts allez-vous récupérer avec un 3e pilier ?",
     "heroTitleMobile": "Combien d'impôts allez-vous récupérer ?",
-    "subtitle": "Calcul gratuit selon votre canton · 30 secondes · Jusqu'à CHF 7'258 déductibles"
+    "subtitle": "Calcul gratuit selon votre canton · 30 secondes · Jusqu'à CHF {{max3a}} déductibles"
   }
 }

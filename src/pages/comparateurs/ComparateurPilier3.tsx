@@ -16,7 +16,7 @@ const ComparateurPilier3 = () => {
       />
 
       <p className="mx-auto max-w-2xl shrink-0 text-center text-[11px] leading-tight md:text-sm font-semibold text-emerald-700 mb-1.5 md:mb-3">
-        ✅ {t("pillar3Tax.subtitle", "Calcul gratuit selon votre canton · 30 secondes · Jusqu'à CHF 7'258 déductibles")}
+        ✅ {t("pillar3Tax.subtitle", "Calcul gratuit selon votre canton · 30 secondes · Jusqu'à CHF {{max3a}} déductibles")}
       </p>
 
       <Pillar3TaxForm />

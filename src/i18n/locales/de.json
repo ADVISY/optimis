@@ -131,7 +131,7 @@
     "in2Minutes": "In 2 Minuten",
     "prepareRetirement": "Bereiten Sie Ihre Rente vor",
     "save2700Taxes": "Über 2700 CHF Steuern sparen",
-    "save7056Taxes": "Bis zu 7056 CHF Steuern sparen",
+    "save7056Taxes": "Bis zu CHF {{max3a}} abzugsfähig",
     "mobileSubscriptions": "Mobilfunkabonnements",
     "save200": "Über 200 CHF Ersparnis",
     "unlimitedWorld": "100% weltweit unbegrenzt",
@@ -466,7 +466,7 @@
     "feature1": "In 2 Minuten",
     "feature2": "Bereiten Sie Ihre Rente vor",
     "feature3": "Über 2700 CHF Steuerersparnis",
-    "feature4": "Bis zu 7056 CHF Steuerabzug",
+    "feature4": "Bis zu CHF {{max3a}} abzugsfähig",
     "capitalProtection": "Kapitalschutz",
     "capitalProtectionDesc": "Sichern Sie Ihre Ersparnisse",
     "taxAdvantages": "Steuervorteile",
@@ -495,7 +495,7 @@
     "howToChooseContent": "Um die richtige Lebensversicherung zu wählen, bewerten Sie Ihren Schutz- und Sparbedarf, vergleichen Sie die angebotenen Renditen und prüfen Sie die Rückkaufsbedingungen.",
     "taxBenefits": "Die Steuervorteile",
     "taxBenefitsContent": "Einzahlungen in die Säule 3a sind vollständig von Ihrem steuerbaren Einkommen abzugsfähig, bis zur jährlichen Höchstgrenze.",
-    "maxDeduction": "Bis zu 7'056 CHF Abzug pro Jahr",
+    "maxDeduction": "Bis zu CHF {{max3a}} Abzug pro Jahr",
     "maxDeductionDesc": "Für Arbeitnehmer mit Pensionskassenanschluss (2027)",
     "readyToCompare": "Bereit zum Vergleichen?",
     "getEstimate": "Erhalten Sie eine kostenlose und unverbindliche Schätzung mit wenigen Klicks.",
@@ -508,7 +508,7 @@
     "thirdPillar": "3. Säule",
     "thirdPillarDesc": "Bereiten Sie Ihre Rente vor",
     "taxSavings": "Steuerersparnisse",
-    "taxSavingsDesc": "Bis zu 7056 CHF/Jahr",
+    "taxSavingsDesc": "Abzug bis zu CHF {{max3a}}/Jahr",
     "freeAdvice": "Kostenlose Beratung",
     "freeAdviceDesc": "Unverbindlich",
     "simulateTaxSavings": "Simulieren Sie Ihre Steuerersparnisse",
@@ -1182,7 +1182,7 @@
       "savingsAmount": "Gewünschter Sparbetrag",
       "selectAmount": "Betrag auswählen",
       "perMonth": "Monat",
-      "maxAmount": "7056 CHF/Jahr",
+      "maxAmount": "CHF {{max3a}}/Jahr",
       "investmentHorizon": "Anlagehorizont",
       "selectHorizon": "Horizont auswählen",
       "years": "Jahre",
@@ -2137,6 +2137,6 @@
   "pillar3Tax": {
     "heroTitle": "Wie viel Steuern können Sie mit einer Säule 3a sparen?",
     "heroTitleMobile": "Wie viel Steuern können Sie sparen?",
-    "subtitle": "Kostenlose Berechnung nach Ihrem Kanton · 30 Sekunden · Bis zu CHF 7'258 abzugsfähig"
+    "subtitle": "Kostenlose Berechnung nach Ihrem Kanton · 30 Sekunden · Bis zu CHF {{max3a}} abzugsfähig"
   }
 }

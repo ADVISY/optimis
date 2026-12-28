@@ -131,7 +131,7 @@
     "in2Minutes": "In 2 minuti",
     "prepareRetirement": "Prepara la tua pensione",
     "save2700Taxes": "Oltre 2700 CHF di risparmio fiscale",
-    "save7056Taxes": "Fino a 7056 CHF di risparmio fiscale",
+    "save7056Taxes": "Fino a CHF {{max3a}} deducibili",
     "mobileSubscriptions": "Abbonamenti cellulare",
     "save200": "Oltre 200 CHF di risparmio",
     "unlimitedWorld": "100% illimitato nel mondo",
@@ -471,7 +471,7 @@
     "feature1": "In 2 minuti",
     "feature2": "Prepara la tua pensione",
     "feature3": "Oltre 2700 CHF di risparmio fiscale",
-    "feature4": "Fino a 7056 CHF di deduzioni fiscali",
+    "feature4": "Fino a CHF {{max3a}} deducibili",
     "capitalProtection": "Protezione del capitale",
     "capitalProtectionDesc": "Metti al sicuro i tuoi risparmi",
     "taxAdvantages": "Vantaggi fiscali",
@@ -500,7 +500,7 @@
     "howToChooseContent": "Per scegliere la giusta assicurazione vita, valuta le tue esigenze di protezione e risparmio, confronta i rendimenti proposti e verifica le condizioni di riscatto.",
     "taxBenefits": "I vantaggi fiscali",
     "taxBenefitsContent": "I versamenti nel pilastro 3a sono interamente deducibili dal reddito imponibile, entro il limite annuale.",
-    "maxDeduction": "Fino a 7'056 CHF di deduzione all'anno",
+    "maxDeduction": "Fino a CHF {{max3a}} di deduzione all'anno",
     "maxDeductionDesc": "Per i dipendenti affiliati a una cassa pensione (2027)",
     "readyToCompare": "Pronto a confrontare le offerte?",
     "getEstimate": "Ottieni una stima gratuita e senza impegno con pochi clic.",
@@ -513,7 +513,7 @@
     "thirdPillar": "3° Pilastro",
     "thirdPillarDesc": "Prepara la tua pensione",
     "taxSavings": "Risparmi fiscali",
-    "taxSavingsDesc": "Fino a 7056 CHF/anno",
+    "taxSavingsDesc": "Deduzione fino a CHF {{max3a}}/anno",
     "freeAdvice": "Consulenza gratuita",
     "freeAdviceDesc": "Senza impegno",
     "simulateTaxSavings": "Simula i tuoi risparmi fiscali",
@@ -1187,7 +1187,7 @@
       "savingsAmount": "Importo di risparmio desiderato",
       "selectAmount": "Seleziona importo",
       "perMonth": "mese",
-      "maxAmount": "7056 CHF/anno",
+      "maxAmount": "CHF {{max3a}}/anno",
       "investmentHorizon": "Orizzonte di investimento",
       "selectHorizon": "Seleziona orizzonte",
       "years": "anni",
@@ -2142,6 +2142,6 @@
   "pillar3Tax": {
     "heroTitle": "Quante imposte può risparmiare con un 3° pilastro?",
     "heroTitleMobile": "Quante imposte può risparmiare?",
-    "subtitle": "Calcolo gratuito secondo il suo cantone · 30 secondi · Fino a CHF 7'258 deducibili"
+    "subtitle": "Calcolo gratuito secondo il suo cantone · 30 secondi · Fino a CHF {{max3a}} deducibili"
   }
 }

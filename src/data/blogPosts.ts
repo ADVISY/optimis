@@ -1541,7 +1541,7 @@ const rawBlogPosts: BlogPost[] = [
 </ul>
 
 <h3>Imposition de l'assurance vie de capital</h3>
-<table><thead><tr><th>Imposition</th><th>Pilier 3a</th><th>Pilier 3b</th></tr></thead><tbody><tr><td>Déductions fiscales</td><td>Les versements sont déductibles jusqu'à CHF 7'056 pour les salariés</td><td>Moins d'avantages</td></tr><tr><td>Impôt sur la fortune</td><td>Non imposable</td><td>Imposable</td></tr><tr><td>Impôt sur le retrait du capital</td><td>Imposé entre 5% et 10%</td><td>Non imposé</td></tr></tbody></table>
+<table><thead><tr><th>Imposition</th><th>Pilier 3a</th><th>Pilier 3b</th></tr></thead><tbody><tr><td>Déductions fiscales</td><td>Les versements sont déductibles jusqu'à CHF 7'258 en 2026 et CHF 7'373 dès 2027 pour les salariés</td><td>Moins d'avantages</td></tr><tr><td>Impôt sur la fortune</td><td>Non imposable</td><td>Imposable</td></tr><tr><td>Impôt sur le retrait du capital</td><td>Imposé entre 5% et 10%</td><td>Non imposé</td></tr></tbody></table>
 
 <h3>Comparer les assurances vie de capital</h3>
 <p>Pour trouver l'assurance vie de capital qui vous convient le mieux, utilisez <a href="https://le-comparateur-optimis.ch">Optimis,</a> votre conseiller et comparateur d'assurance.</p>`,
@@ -8312,7 +8312,7 @@ const rawBlogPosts: BlogPost[] = [
 
 <h3>Avantages fiscaux</h3>
 
-<figure><table><thead><tr><th>Type</th><th>Déductibilité</th><th>Imposition à l'échéance</th></tr></thead><tbody><tr><td>Pilier 3a</td><td>Jusqu'à CHF 7'056/an (salariés)</td><td>Taux réduit séparé</td></tr><tr><td>Pilier 3b</td><td>Non déductible</td><td>Exonéré sous conditions</td></tr></tbody></table></figure>
+<figure><table><thead><tr><th>Type</th><th>Déductibilité</th><th>Imposition à l'échéance</th></tr></thead><tbody><tr><td>Pilier 3a</td><td>Jusqu'à CHF 7'258 en 2026, CHF 7'373 dès 2027 (salariés)</td><td>Taux réduit séparé</td></tr><tr><td>Pilier 3b</td><td>Non déductible</td><td>Exonéré sous conditions</td></tr></tbody></table></figure>
 
 <h3>Comment choisir ?</h3>
 
@@ -8366,7 +8366,7 @@ const rawBlogPosts: BlogPost[] = [
 
 <h3>Plafonds de cotisation 2024</h3>
 
-<figure><table><thead><tr><th>Situation</th><th>Montant maximum</th></tr></thead><tbody><tr><td>Salariés affiliés à une caisse de pension</td><td>CHF 7'056</td></tr><tr><td>Indépendants sans 2e pilier</td><td>20% du revenu (max CHF 35'280)</td></tr></tbody></table></figure>
+<figure><table><thead><tr><th>Situation</th><th>Montant maximum</th></tr></thead><tbody><tr><td>Salariés affiliés à une caisse de pension</td><td>CHF 7'258 en 2026, CHF 7'373 dès 2027</td></tr><tr><td>Indépendants sans 2e pilier</td><td>20% du revenu (max CHF 36'288 en 2026, CHF 36'864 dès 2027)</td></tr></tbody></table></figure>
 
 <h3>Quand commencer ?</h3>
 

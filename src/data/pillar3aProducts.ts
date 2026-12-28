@@ -65,9 +65,26 @@ export const cantonTaxRates: Record<string, number> = {
   "JU": 0.25,   // Jura
 };
 
-// Legal maximum 3a contribution 2025/2026
-export const MAX_PILLAR3A_CONTRIBUTION_EMPLOYED = 7258; // CHF/year
-export const MAX_PILLAR3A_CONTRIBUTION_SELF_EMPLOYED = 36288; // CHF/year (20% of net income, max)
+// Plafonds légaux du pilier 3a par année de versement (CHF/an, source OFAS).
+// Le site bascule tout seul au 1er janvier : ajouter une ligne quand l'OFAS
+// publie de nouveaux montants (en général tous les deux ans, en octobre).
+const PILLAR3A_LIMITS = [
+  { from: 2027, employed: 7373, selfEmployed: 36864 },
+  { from: 2025, employed: 7258, selfEmployed: 36288 },
+];
+
+/** Plafonds en vigueur à une date donnée (heure suisse). */
+export function pillar3aLimits(now: Date = new Date()) {
+  const year = Number(
+    new Intl.DateTimeFormat("en", { timeZone: "Europe/Zurich", year: "numeric" }).format(now),
+  );
+  return PILLAR3A_LIMITS.find((l) => year >= l.from) ?? PILLAR3A_LIMITS[PILLAR3A_LIMITS.length - 1];
+}
+
+/** Salarié avec caisse de pension. */
+export const MAX_PILLAR3A_CONTRIBUTION_EMPLOYED = pillar3aLimits().employed;
+/** Indépendant sans caisse de pension : 20 % du revenu net, au maximum ce montant. */
+export const MAX_PILLAR3A_CONTRIBUTION_SELF_EMPLOYED = pillar3aLimits().selfEmployed;
 
 // Retirement age in Switzerland
 export const RETIREMENT_AGE_MALE = 65;

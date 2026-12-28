@@ -8,6 +8,7 @@ import it from './locales/it.json';
 import en from './locales/en.json';
 import pt from './locales/pt.json';
 import tr from './locales/tr.json';
+import { pillar3aLimits } from '@/data/pillar3aProducts';
 
 export const languages = [
   { code: 'de', name: 'Deutsch', flag: '🇩🇪' },
@@ -38,6 +39,10 @@ i18n
     supportedLngs: ['fr', 'de', 'it', 'en', 'pt', 'tr'],
     interpolation: {
       escapeValue: false,
+      // Plafond 3a de l'année en cours, utilisable partout via {{max3a}}
+      defaultVariables: {
+        max3a: String(pillar3aLimits().employed).replace(/\B(?=(\d{3})+$)/g, "'"),
+      },
     },
     detection: {
       order: ['path', 'localStorage', 'navigator'],
