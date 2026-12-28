@@ -13,6 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Plus, Loader2, Trash2, FileText, ChevronDown, ChevronRight, CheckCircle2, Pause, Play, Ban, Pencil } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { formatMoney, toCHF, formatCHF, formatDate, type Currency } from "@/admin/lib/format";
+import { yearOptions } from "@/admin/lib/years";
 import { InvoiceFormModal } from "@/admin/components/InvoiceFormModal";
 import {
   PRODUCT_CATEGORIES,
@@ -76,6 +77,7 @@ export default function AdminOrders() {
   >(undefined);
 
   const [filterClient, setFilterClient] = useState<string>("all");
+  const [filterYear, setFilterYear] = useState<string>("all");
   const [filterMonth, setFilterMonth] = useState<string>("all");
   const [filterStatus, setFilterStatus] = useState<"all" | "billed" | "unbilled">("all");
 
@@ -161,20 +163,32 @@ export default function AdminOrders() {
   const filtered = useMemo(() => {
     return (orders ?? []).filter((o: any) => {
       if (filterClient !== "all" && o.client_id !== filterClient) return false;
+      if (filterYear !== "all" && !o.order_date.startsWith(filterYear)) return false;
       if (filterMonth !== "all" && !o.order_date.startsWith(filterMonth)) return false;
       if (filterStatus === "billed" && !o.invoice_id) return false;
       if (filterStatus === "unbilled" && o.invoice_id) return false;
       return true;
     });
-  }, [orders, filterClient, filterMonth, filterStatus]);
+  }, [orders, filterClient, filterYear, filterMonth, filterStatus]);
 
   const totalFiltered = filtered.reduce((s: number, o: any) => s + orderTotalCHF(o), 0);
 
   const months = useMemo(() => {
     const set = new Set<string>();
     (orders ?? []).forEach((o: any) => set.add(o.order_date.slice(0, 7)));
-    return Array.from(set).sort().reverse();
-  }, [orders]);
+    return Array.from(set)
+      .filter((m) => filterYear === "all" || m.startsWith(filterYear))
+      .sort()
+      .reverse();
+  }, [orders, filterYear]);
+
+  const years = useMemo(() => yearOptions((orders ?? []).map((o: any) => o.order_date)), [orders]);
+
+  const handleYearChange = (y: string) => {
+    setFilterYear(y);
+    // Un mois d'une autre année viderait la liste
+    if (y !== "all" && !filterMonth.startsWith(y)) setFilterMonth("all");
+  };
 
   // ─── Sélection ───
   const selectedOrders = useMemo(
@@ -502,7 +516,7 @@ export default function AdminOrders() {
         </div>
       }
     >
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         <Select value={filterClient} onValueChange={setFilterClient}>
           <SelectTrigger className="bg-white"><SelectValue placeholder="Client" /></SelectTrigger>
           <SelectContent>
@@ -516,6 +530,13 @@ export default function AdminOrders() {
             <SelectItem value="all">Toutes</SelectItem>
             <SelectItem value="unbilled">Non facturées</SelectItem>
             <SelectItem value="billed">Facturées</SelectItem>
+          </SelectContent>
+        </Select>
+        <Select value={filterYear} onValueChange={handleYearChange}>
+          <SelectTrigger className="bg-white" aria-label="Année"><SelectValue placeholder="Année" /></SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">Toutes les années</SelectItem>
+            {years.map((y) => <SelectItem key={y} value={String(y)}>{y}</SelectItem>)}
           </SelectContent>
         </Select>
         <Select value={filterMonth} onValueChange={setFilterMonth}>

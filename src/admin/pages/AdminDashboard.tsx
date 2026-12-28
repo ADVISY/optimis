@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Users, ShoppingBag, FileText, Clock, TrendingUp, TrendingDown, Percent, AlertTriangle, Inbox } from "lucide-react";
 import { RevenueCostChart, RevenueCostPoint } from "@/admin/components/RevenueCostChart";
 import { formatCHF, formatCAD, formatMoney, toCHF, type Currency, formatDate, STATUS_LABELS } from "@/admin/lib/format";
+import { monthIndexOf, yearOf, yearOptions } from "@/admin/lib/years";
 import { DOMAIN_LABELS_FULL } from "@/admin/lib/productCategories";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "react-router-dom";
@@ -18,7 +19,16 @@ const MONTH_LABELS = [
 ];
 const MONTH_SHORT = ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin", "Juil", "Août", "Sep", "Oct", "Nov", "Déc"];
 
+interface FinancialRow {
+  date: string | null;
+  currency: Currency;
+  native: number;
+  revenue: number;
+  cost: number;
+}
+
 export default function AdminDashboard() {
+  const [year, setYear] = useState<"all" | number>(new Date().getFullYear());
   // "all" = année / 0..11 = mois
   const [period, setPeriod] = useState<"all" | number>("all");
 
@@ -52,48 +62,27 @@ export default function AdminDashboard() {
     },
   });
 
-  // Agrégation CA + Coûts depuis admin_order_lines (joint sur admin_products pour récupérer avg_cpl)
-  const { data: financials } = useQuery({
+  // CA + coût par ligne de commande (joint sur admin_products pour récupérer avg_cpl)
+  const { data: financialRows } = useQuery({
     queryKey: ["admin-financials"],
     queryFn: async () => {
       const { data } = await (supabase.from("admin_order_lines" as any) as any)
         .select("quantity, unit_price, currency, fx_rate_to_chf, product_id, admin_orders(order_date), admin_products(avg_cpl, currency, fx_rate_to_chf)");
-      const totals: Record<Currency, { native: number; chf: number }> = {
-        CHF: { native: 0, chf: 0 },
-        CAD: { native: 0, chf: 0 },
-      };
-      let totalRevenueChf = 0;
-      let totalCostChf = 0;
-      const monthlyAgg: { revenue: number; cost: number }[] = Array.from({ length: 12 }, () => ({ revenue: 0, cost: 0 }));
-
-      (data ?? []).forEach((l: any) => {
-        const cur: Currency = (l.currency as Currency) ?? "CHF";
+      return (data ?? []).map((l: any): FinancialRow => {
+        const currency: Currency = (l.currency as Currency) ?? "CHF";
         const qty = Number(l.quantity) || 0;
-        const amt = qty * (Number(l.unit_price) || 0);
-        const fx = Number(l.fx_rate_to_chf) || 1;
-        const revChf = toCHF(amt, cur, fx);
-        totals[cur].native += amt;
-        totals[cur].chf += revChf;
-        totalRevenueChf += revChf;
-
+        const native = qty * (Number(l.unit_price) || 0);
         // Coût = avg_cpl du produit × quantité (converti en CHF)
         const prod = l.admin_products;
         const cplCur: Currency = (prod?.currency as Currency) ?? "CHF";
-        const cplFx = Number(prod?.fx_rate_to_chf) || 1;
-        const costNative = qty * (Number(prod?.avg_cpl) || 0);
-        const costChf = toCHF(costNative, cplCur, cplFx);
-        totalCostChf += costChf;
-
-        // Bucket mensuel
-        const date = l.admin_orders?.order_date ? new Date(l.admin_orders.order_date) : null;
-        if (date && !isNaN(date.getTime())) {
-          const m = date.getMonth();
-          monthlyAgg[m].revenue += revChf;
-          monthlyAgg[m].cost += costChf;
-        }
-      });
-
-      return { totals, totalRevenueChf, totalCostChf, monthlyAgg };
+        return {
+          date: l.admin_orders?.order_date ?? null,
+          currency,
+          native,
+          revenue: toCHF(native, currency, Number(l.fx_rate_to_chf) || 1),
+          cost: toCHF(qty * (Number(prod?.avg_cpl) || 0), cplCur, Number(prod?.fx_rate_to_chf) || 1),
+        };
+      }) as FinancialRow[];
     },
   });
 
@@ -111,15 +100,14 @@ export default function AdminDashboard() {
 
   const invoiceStats = useMemo(() => {
     const rows = (invoiceRows ?? []).filter((r: any) => {
-      if (period === "all") return true;
-      const d = r.invoice_date ? new Date(r.invoice_date) : null;
-      return !!d && !isNaN(d.getTime()) && d.getMonth() === period;
+      if (year !== "all" && yearOf(r.invoice_date) !== year) return false;
+      return period === "all" || monthIndexOf(r.invoice_date) === period;
     });
     return {
       issued: rows.filter((r: any) => r.status && r.status !== "brouillon").length,
       pending: rows.filter((r: any) => r.status === "envoyee" || r.status === "en_attente").length,
     };
-  }, [invoiceRows, period]);
+  }, [invoiceRows, year, period]);
 
   const { data: recentClients } = useQuery({
     queryKey: ["admin-recent-clients"],
@@ -157,26 +145,40 @@ export default function AdminDashboard() {
     },
   });
 
-  // Sélection des données financières selon période
-  const monthlyAgg = financials?.monthlyAgg ?? Array.from({ length: 12 }, () => ({ revenue: 0, cost: 0 }));
-  const periodFinancials = useMemo(() => {
-    if (period === "all") {
-      return {
-        revenue: financials?.totalRevenueChf ?? 0,
-        cost: financials?.totalCostChf ?? 0,
-      };
-    }
-    const m = monthlyAgg[period] ?? { revenue: 0, cost: 0 };
-    return { revenue: m.revenue, cost: m.cost };
-  }, [financials, monthlyAgg, period]);
+  const years = useMemo(
+    () => yearOptions([
+      ...(financialRows ?? []).map((r) => r.date),
+      ...(invoiceRows ?? []).map((r: any) => r.invoice_date),
+    ]),
+    [financialRows, invoiceRows]
+  );
+
+  // Agrégation selon l'année et le mois choisis ; le graphique montre toujours les 12 mois de l'année
+  const { periodFinancials, monthlyAgg } = useMemo(() => {
+    const monthlyAgg = Array.from({ length: 12 }, () => ({ revenue: 0, cost: 0 }));
+    const periodFinancials = { revenue: 0, cost: 0, native: { CHF: 0, CAD: 0 } as Record<Currency, number> };
+    (financialRows ?? []).forEach((r) => {
+      if (year !== "all" && yearOf(r.date) !== year) return;
+      const m = monthIndexOf(r.date);
+      if (m !== null) {
+        monthlyAgg[m].revenue += r.revenue;
+        monthlyAgg[m].cost += r.cost;
+      }
+      if (period !== "all" && m !== period) return;
+      periodFinancials.revenue += r.revenue;
+      periodFinancials.cost += r.cost;
+      periodFinancials.native[r.currency] += r.native;
+    });
+    return { periodFinancials, monthlyAgg };
+  }, [financialRows, year, period]);
 
   const totalRevenue = periodFinancials.revenue;
   const totalCost = periodFinancials.cost;
   const totalMargin = totalRevenue - totalCost;
   const marginPct = totalRevenue > 0 ? (totalMargin / totalRevenue) * 100 : 0;
 
-  const cadNative = financials?.totals.CAD.native ?? 0;
-  const chfNative = financials?.totals.CHF.native ?? 0;
+  const cadNative = periodFinancials.native.CAD;
+  const chfNative = periodFinancials.native.CHF;
 
   const chartData: RevenueCostPoint[] = useMemo(
     () =>
@@ -202,7 +204,9 @@ export default function AdminDashboard() {
     return "outline";
   };
 
-  const periodLabel = period === "all" ? "Année complète" : MONTH_LABELS[period];
+  const yearLabel = year === "all" ? "Toutes les années" : String(year);
+  const periodLabel =
+    period === "all" ? yearLabel : `${MONTH_LABELS[period]} ${year === "all" ? "(toutes les années)" : year}`;
 
   return (
     <AdminLayout title="Dashboard" subtitle={`Vue d'ensemble · ${periodLabel}`}>
@@ -248,6 +252,20 @@ export default function AdminDashboard() {
       <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-6">
         <span className="text-sm font-medium text-muted-foreground">Période :</span>
         <Select
+          value={String(year)}
+          onValueChange={(v) => setYear(v === "all" ? "all" : Number(v))}
+        >
+          <SelectTrigger className="w-full sm:w-48 bg-white" aria-label="Année">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">Toutes les années</SelectItem>
+            {years.map((y) => (
+              <SelectItem key={y} value={String(y)}>{y}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <Select
           value={period === "all" ? "all" : String(period)}
           onValueChange={(v) => setPeriod(v === "all" ? "all" : Number(v))}
         >
@@ -255,7 +273,7 @@ export default function AdminDashboard() {
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">Année complète</SelectItem>
+            <SelectItem value="all">Tous les mois</SelectItem>
             {MONTH_LABELS.map((m, i) => (
               <SelectItem key={m} value={String(i)}>{m}</SelectItem>
             ))}
@@ -281,7 +299,7 @@ export default function AdminDashboard() {
               </Card>
             </TooltipTrigger>
             <TooltipContent side="bottom" className="space-y-1">
-              <p className="font-semibold text-xs">Détail par devise (total)</p>
+              <p className="font-semibold text-xs">Détail par devise ({periodLabel})</p>
               <p className="text-xs">🇨🇭 CHF natif : <strong>{formatCHF(chfNative)}</strong></p>
               <p className="text-xs">🇨🇦 CAD natif : <strong>{formatCAD(cadNative)}</strong></p>
             </TooltipContent>
@@ -335,7 +353,7 @@ export default function AdminDashboard() {
       <div className="mb-8">
         <RevenueCostChart
           data={chartData}
-          subtitle={period === "all" ? "Vue annuelle par mois (données réelles)" : `Mois sélectionné : ${periodLabel}`}
+          subtitle={period === "all" ? `${yearLabel} · par mois (données réelles)` : `Mois sélectionné : ${periodLabel}`}
         />
       </div>
 
