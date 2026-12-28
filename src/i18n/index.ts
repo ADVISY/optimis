@@ -9,6 +9,7 @@ import en from './locales/en.json';
 import pt from './locales/pt.json';
 import tr from './locales/tr.json';
 import { pillar3aLimits } from '@/data/pillar3aProducts';
+import { siteYear } from '@/lib/siteYear';
 
 export const languages = [
   { code: 'de', name: 'Deutsch', flag: '🇩🇪' },
@@ -41,7 +42,7 @@ i18n
       escapeValue: false,
       // Année et plafond 3a en cours, utilisables partout via {{year}} et {{max3a}}
       defaultVariables: {
-        year: String(new Date().getFullYear()),
+        year: String(siteYear()),
         max3a: String(pillar3aLimits().employed).replace(/\B(?=(\d{3})+$)/g, "'"),
       },
     },

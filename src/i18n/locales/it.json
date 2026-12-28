@@ -2142,6 +2142,6 @@
   "pillar3Tax": {
     "heroTitle": "Quante imposte può risparmiare con un 3° pilastro?",
     "heroTitleMobile": "Quante imposte può risparmiare?",
-    "subtitle": "Calcolo gratuito secondo il suo cantone · 30 secondi · Fino a CHF {{max3a}} deducibili"
+    "subtitle": "Calcolo gratuito secondo il suo cantone · 30 secondi · Fino a CHF {{max3a}} deducibili nel {{year}}"
   }
 }

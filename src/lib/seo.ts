@@ -14,6 +14,7 @@
 //    pour une page donnée, à partir des slugs localisés.
 // ============================================================================
 
+import { siteYear } from "@/lib/siteYear";
 import { localizedRoutes } from "@/utils/localizedRoutes";
 
 export const LANGS = ["fr", "de", "it", "en", "pt", "tr"] as const;
@@ -33,7 +34,7 @@ export const SITE_URL = (
 
 export const SITE_NAME = "Optimis";
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/logo-optimis.png`;
-export const YEAR = new Date().getFullYear();
+export const YEAR = siteYear();
 
 // Mapping langue → code hreflang/OG suisse.
 const HREFLANG: Record<Lang, string> = {

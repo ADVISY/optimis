@@ -1,3 +1,4 @@
+import { siteYear } from "@/lib/siteYear";
 // Pillar 3a products data for Swiss insurance companies
 // Based on real product characteristics from Swiss insurers
 
@@ -66,18 +67,16 @@ export const cantonTaxRates: Record<string, number> = {
 };
 
 // Plafonds légaux du pilier 3a par année de versement (CHF/an, source OFAS).
-// Le site bascule tout seul au 1er janvier : ajouter une ligne quand l'OFAS
+// Le site bascule tout seul fin décembre (voir siteYear) : ajouter une ligne quand l'OFAS
 // publie de nouveaux montants (en général tous les deux ans, en octobre).
 const PILLAR3A_LIMITS = [
   { from: 2027, employed: 7373, selfEmployed: 36864 },
   { from: 2025, employed: 7258, selfEmployed: 36288 },
 ];
 
-/** Plafonds en vigueur à une date donnée (heure suisse). */
+/** Plafonds de l'année affichée sur le site (voir siteYear). */
 export function pillar3aLimits(now: Date = new Date()) {
-  const year = Number(
-    new Intl.DateTimeFormat("en", { timeZone: "Europe/Zurich", year: "numeric" }).format(now),
-  );
+  const year = siteYear(now);
   return PILLAR3A_LIMITS.find((l) => year >= l.from) ?? PILLAR3A_LIMITS[PILLAR3A_LIMITS.length - 1];
 }
 

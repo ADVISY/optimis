@@ -131,7 +131,7 @@
     "in2Minutes": "En 2 minutes",
     "prepareRetirement": "Préparez votre retraite",
     "save2700Taxes": "+ de 2700 CHF d'impôts",
-    "save7056Taxes": "Jusqu'à CHF {{max3a}} déductibles",
+    "save7056Taxes": "Jusqu'à CHF {{max3a}} déductibles en {{year}}",
     "mobileSubscriptions": "Abonnements de téléphone mobile",
     "save200": "+ de 200 CHF d'économies",
     "unlimitedWorld": "100% illimité dans le monde",
@@ -519,7 +519,7 @@
     "feature1": "En 2 minutes",
     "feature2": "Préparez votre retraite",
     "feature3": "+ de 2700 CHF d'impôts économisés",
-    "feature4": "Jusqu'à CHF {{max3a}} déductibles",
+    "feature4": "Jusqu'à CHF {{max3a}} déductibles en {{year}}",
     "capitalProtection": "Protection du capital",
     "capitalProtectionDesc": "Sécurisez votre épargne",
     "taxAdvantages": "Avantages fiscaux",
@@ -2260,6 +2260,6 @@
   "pillar3Tax": {
     "heroTitle": "Combien d'impôts allez-vous récupérer avec un 3e pilier ?",
     "heroTitleMobile": "Combien d'impôts allez-vous récupérer ?",
-    "subtitle": "Calcul gratuit selon votre canton · 30 secondes · Jusqu'à CHF {{max3a}} déductibles"
+    "subtitle": "Calcul gratuit selon votre canton · 30 secondes · Jusqu'à CHF {{max3a}} déductibles en {{year}}"
   }
 }

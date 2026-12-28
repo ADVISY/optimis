@@ -2137,6 +2137,6 @@
   "pillar3Tax": {
     "heroTitle": "Wie viel Steuern können Sie mit einer Säule 3a sparen?",
     "heroTitleMobile": "Wie viel Steuern können Sie sparen?",
-    "subtitle": "Kostenlose Berechnung nach Ihrem Kanton · 30 Sekunden · Bis zu CHF {{max3a}} abzugsfähig"
+    "subtitle": "Kostenlose Berechnung nach Ihrem Kanton · 30 Sekunden · {{year}} bis zu CHF {{max3a}} abzugsfähig"
   }
 }
