@@ -173,33 +173,33 @@ const PartnerForm = () => {
     >
       {/* Step 1: Budget */}
       <FormStep isActive={currentStep === 1}>
-        <div className="space-y-2 md:space-y-3">
-          <p className="text-xs md:text-base font-medium text-foreground mb-2 md:mb-3">
+        <div className="space-y-1.5 md:space-y-2">
+          <p className="text-xs md:text-base font-medium text-foreground">
             {t("partner.budgetQuestion", "Quel est votre budget mensuel pour l'achat de leads ?")}
           </p>
-          <p className="text-xs md:text-sm font-semibold text-primary">
+          <p className="text-xs md:text-sm font-semibold text-primary [@media(max-height:600px)]:hidden">
             {t("partner.upsellNote", "Jusqu'à x5 en CA avec l'upsell de contrats")}
           </p>
           <RadioGroup
             value={formData.budget}
             onValueChange={(value) => { updateFormData({ budget: value }); notify(); }}
-            className="space-y-2 md:space-y-3"
+            className="grid grid-cols-2 gap-1.5 md:gap-2.5"
           >
             {budgetOptions.map((option) => (
               <label
                 key={option.value}
                 htmlFor={`budget-${option.value}`}
                 className={cn(
-                  "flex items-center space-x-3 p-2.5 md:p-3 border-2 rounded-xl cursor-pointer transition-all",
+                  "flex items-center gap-2 md:gap-3 p-1.5 md:px-3 md:py-2 border-2 rounded-xl cursor-pointer transition-all",
                   formData.budget === option.value
                     ? "border-primary bg-primary/5"
                     : "border-border hover:border-primary/50"
                 )}
               >
-                <RadioGroupItem value={option.value} id={`budget-${option.value}`} />
-                <Label htmlFor={`budget-${option.value}`} className="cursor-pointer flex-1">
-                  <span className="block text-sm md:text-lg font-medium">{option.label}</span>
-                  <span className="block text-xs md:text-sm text-primary font-semibold mt-0.5">{option.example}</span>
+                <RadioGroupItem className="shrink-0" value={option.value} id={`budget-${option.value}`} />
+                <Label htmlFor={`budget-${option.value}`} className="cursor-pointer flex-1 min-w-0 leading-tight">
+                  <span className="block text-[13px] md:text-lg font-medium">{option.label}</span>
+                  <span className="block text-[11px] md:text-sm text-primary font-semibold mt-0.5">{option.example}</span>
                 </Label>
               </label>
             ))}
@@ -216,21 +216,21 @@ const PartnerForm = () => {
           <RadioGroup
             value={formData.sector}
             onValueChange={(value) => { updateFormData({ sector: value }); notify(); }}
-            className="space-y-2 md:space-y-3"
+            className="grid grid-cols-2 gap-1.5 md:gap-2.5"
           >
             {sectorOptions.map((option) => (
               <label
                 key={option.value}
                 htmlFor={`sector-${option.value}`}
                 className={cn(
-                  "flex items-center space-x-3 p-2.5 md:p-3 border-2 rounded-xl cursor-pointer transition-all",
+                  "flex items-center gap-2 md:gap-3 p-2 md:p-3 border-2 rounded-xl cursor-pointer transition-all",
                   formData.sector === option.value
                     ? "border-primary bg-primary/5"
                     : "border-border hover:border-primary/50"
                 )}
               >
                 <RadioGroupItem value={option.value} id={`sector-${option.value}`} />
-                <Label htmlFor={`sector-${option.value}`} className="text-sm md:text-lg cursor-pointer flex-1">{option.label}</Label>
+                <Label htmlFor={`sector-${option.value}`} className="text-[13px] md:text-lg leading-tight cursor-pointer flex-1 min-w-0">{option.label}</Label>
               </label>
             ))}
           </RadioGroup>
@@ -269,22 +269,22 @@ const PartnerForm = () => {
           <RadioGroup
             value={formData.salesForce}
             onValueChange={(value) => { updateFormData({ salesForce: value }); notify(); }}
-            className="space-y-2 md:space-y-3"
+            className="grid grid-cols-2 gap-1.5 md:gap-2.5"
           >
             {salesForceOptions.map((option) => (
               <label
                 key={option.value}
                 htmlFor={`sales-${option.value}`}
                 className={cn(
-                  "flex items-center space-x-3 p-2.5 md:p-3 border-2 rounded-xl cursor-pointer transition-all",
+                  "flex items-center gap-2 md:gap-3 p-2 md:p-3 border-2 rounded-xl cursor-pointer transition-all",
                   formData.salesForce === option.value
                     ? "border-primary bg-primary/5"
                     : "border-border hover:border-primary/50"
                 )}
               >
                 <RadioGroupItem value={option.value} id={`sales-${option.value}`} />
-                <Label htmlFor={`sales-${option.value}`} className="text-sm md:text-lg cursor-pointer flex-1">
-                  {option.label} {t("partner.salesPeople", "commerciaux")}
+                <Label htmlFor={`sales-${option.value}`} className="text-[13px] md:text-lg leading-tight cursor-pointer flex-1 min-w-0">
+                  {option.label} {option.label === "1" ? t("partner.salesPerson", "commercial") : t("partner.salesPeople", "commerciaux")}
                 </Label>
               </label>
             ))}

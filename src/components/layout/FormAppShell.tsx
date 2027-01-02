@@ -4,6 +4,7 @@ import { ArrowLeft, ShieldCheck } from "lucide-react";
 import LocalizedLink from "@/components/LocalizedLink";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import WhatsAppButton from "@/components/layout/WhatsAppButton";
+import { cn } from "@/lib/utils";
 import logo from "@/assets/logo.svg";
 
 // ----------------------------------------------------------------------------
@@ -20,6 +21,8 @@ interface FormAppShellProps {
   eyebrow?: string;
   tagline?: string;
   isolated?: boolean;
+  /** Classes ajoutées au bouton WhatsApp flottant (ex. masquage écran bas). */
+  whatsappClassName?: string;
   tiedPartner?: {
     label: string;
     partnerName: string;
@@ -28,7 +31,7 @@ interface FormAppShellProps {
   };
 }
 
-const FormAppShell = ({ children, eyebrow, tagline, isolated, tiedPartner }: FormAppShellProps) => {
+const FormAppShell = ({ children, eyebrow, tagline, isolated, whatsappClassName, tiedPartner }: FormAppShellProps) => {
   const { t } = useTranslation();
 
   return (
@@ -106,7 +109,7 @@ const FormAppShell = ({ children, eyebrow, tagline, isolated, tiedPartner }: For
       </footer>
 
       <WhatsAppButton
-        className="bottom-28 right-4 z-40 h-12 w-12 md:bottom-28 md:right-6 md:h-14 md:w-14"
+        className={cn("bottom-28 right-4 z-40 h-12 w-12 md:bottom-28 md:right-6 md:h-14 md:w-14", whatsappClassName)}
         iconClassName="h-6 w-6 md:h-7 md:w-7"
       />
     </div>
