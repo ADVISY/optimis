@@ -7,7 +7,7 @@ import PartnerForm from "@/components/forms/PartnerForm";
 // Partenaires — LP d'acquisition courtiers (tunnel), bâtie sur le MÊME template
 // que les landings du comparateur (ex. ComparateurSante) : FormAppShell +
 // FormHero + le formulaire. Pas de méga-menu, scène de marque plein écran,
-// formulaire partenaire (budget + ROI x6, secteur, force de vente, contact +
+// formulaire partenaire (budget + ROI x4, secteur, force de vente, contact +
 // vérification SMS). L'argument de confiance "4 ans d'expertise" est porté par
 // l'eyebrow du shell.
 // ----------------------------------------------------------------------------

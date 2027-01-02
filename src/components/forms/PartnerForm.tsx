@@ -121,10 +121,10 @@ const PartnerForm = () => {
 
 
   const budgetOptions = [
-    { value: "less-3000", label: t("partner.budgets.less3000", "Moins de CHF 3'000"), example: t("partner.budgetExamples.less3000", "≈ x6 en CA : jusqu'à 18'000 CHF") },
-    { value: "3000-5000", label: t("partner.budgets.3000to5000", "CHF 3'000 – 5'000"), example: t("partner.budgetExamples.3000to5000", "≈ x6 en CA : 18'000 à 30'000 CHF") },
-    { value: "5000-10000", label: t("partner.budgets.5000to10000", "CHF 5'000 – 10'000"), example: t("partner.budgetExamples.5000to10000", "≈ x6 en CA : 30'000 à 60'000 CHF") },
-    { value: "10000-plus", label: t("partner.budgets.10000plus", "Plus de CHF 10'000"), example: t("partner.budgetExamples.10000plus", "≈ x6 en CA : 60'000+ CHF") },
+    { value: "less-3000", label: t("partner.budgets.less3000", "Moins de CHF 3'000"), example: t("partner.budgetExamples.less3000", "≈ x4 en CA : jusqu'à 12'000 CHF") },
+    { value: "3000-5000", label: t("partner.budgets.3000to5000", "CHF 3'000 – 5'000"), example: t("partner.budgetExamples.3000to5000", "≈ x4 en CA : 12'000 à 20'000 CHF") },
+    { value: "5000-10000", label: t("partner.budgets.5000to10000", "CHF 5'000 – 10'000"), example: t("partner.budgetExamples.5000to10000", "≈ x4 en CA : 20'000 à 40'000 CHF") },
+    { value: "10000-plus", label: t("partner.budgets.10000plus", "Plus de CHF 10'000"), example: t("partner.budgetExamples.10000plus", "≈ x4 en CA : 40'000+ CHF") },
   ];
 
   const sectorOptions = [
@@ -152,7 +152,7 @@ const PartnerForm = () => {
       clientName={formData.firstName}
       size="large"
       guideMessages={[
-        t("partner.guide.step1", "Nos courtiers font en moyenne x6 en CA. Quel budget mensuel pour vos leads ?"),
+        t("partner.guide.step1", "x4 en CA en moyenne, jusqu'à x5 avec l'upsell. Quel budget mensuel ?"),
         t("partner.guide.step2", "Dans quel secteur travaillez-vous ? Ça m'aide à cibler les bons prospects."),
         t("partner.guide.step3", "Le nom de votre entreprise, pour préparer votre dossier."),
         t("partner.guide.step4", "Combien de commerciaux dans votre équipe ? Ça détermine le volume idéal."),
@@ -176,6 +176,9 @@ const PartnerForm = () => {
         <div className="space-y-2 md:space-y-3">
           <p className="text-xs md:text-base font-medium text-foreground mb-2 md:mb-3">
             {t("partner.budgetQuestion", "Quel est votre budget mensuel pour l'achat de leads ?")}
+          </p>
+          <p className="text-xs md:text-sm font-semibold text-primary">
+            {t("partner.upsellNote", "Jusqu'à x5 en CA avec l'upsell de contrats")}
           </p>
           <RadioGroup
             value={formData.budget}
